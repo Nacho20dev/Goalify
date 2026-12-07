@@ -1,0 +1,927 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goalify</title>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css"
+    />
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@ionic/pwa-elements@latest/dist/esm/index.js"
+    ></script>
+    <script
+      nomodule
+      src="https://cdn.jsdelivr.net/npm/@ionic/pwa-elements@latest/dist/index.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+      integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
+      crossorigin=""
+    />
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+      integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
+      crossorigin=""
+    ></script>
+
+    <style>
+      #map {
+        height: 100%;
+      }
+      /* Estilos para el Home Profesional */
+.home-main {
+  /* Imagen de fondo profesional - Personas entrenando */
+  --background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop') no-repeat center center / cover;
+}
+
+.home-overlay {
+  /* Capa oscura para que el texto sea legible */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.2) 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Elementos abajo para fácil acceso con el pulgar */
+  padding: 30px;
+}
+
+.home-content {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.logo-container {
+  margin-bottom: 20px;
+}
+
+.home-logo {
+  max-width: 120px;
+  filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.5));
+}
+
+.home-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.home-subtitle {
+  font-size: 1.1rem;
+  margin-top: 10px;
+  margin-bottom: 40px;
+  line-height: 1.4;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-primary {
+  --background: #ffffff;
+  --color: #000;
+  font-weight: 700;
+  height: 56px;
+  --box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+  height: 56px;
+  font-weight: 600;
+  --border-width: 2px;
+}
+
+/* Estilos para el Login */
+.login-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.login-avatar {
+  font-size: 80px;
+  color: var(--ion-color-primary);
+  margin-bottom: 10px;
+}
+
+.login-header h1 {
+  font-weight: 800;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.login-header p {
+  color: #666;
+  margin-top: 8px;
+}
+
+.login-list {
+  background: transparent;
+}
+
+/* El truco para inputs modernos */
+.custom-input {
+  --background: #f4f5f8;
+  --border-radius: 12px;
+  margin-bottom: 20px;
+  padding-inline-start: 15px;
+  --padding-start: 10px;
+  --highlight-height: 0; /* Quitamos la línea de abajo de Ionic */
+}
+
+.custom-input ion-icon {
+  color: var(--ion-color-primary);
+  margin-right: 10px;
+  margin-top: 15px;
+}
+
+.custom-input ion-label {
+  font-weight: 600;
+  font-size: 0.85rem !important;
+  color: #444 !important;
+  transform: translateY(5px) !important;
+}
+
+.custom-input ion-input {
+  --padding-top: 15px;
+}
+
+.btn-login {
+  margin-top: 30px;
+  height: 55px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  --box-shadow: 0 4px 12px rgba(56, 128, 255, 0.3);
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.login-footer a {
+  color: var(--ion-color-primary);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Ajustes específicos para el Registro */
+.select-item {
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+}
+
+/* Estilizamos el select para que no parezca el de sistema por defecto */
+ion-select {
+  width: 100%;
+  --placeholder-color: #999;
+  --placeholder-opacity: 1;
+  font-size: 0.95rem;
+}
+
+/* Animación simple para el icono de cohete */
+.login-avatar {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Dashboard Header */
+.summary-header {
+  background: var(--ion-color-primary);
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 10px 25px 10px;
+  color: white;
+  text-align: center;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+
+.summary-card { flex: 1; }
+.summary-label { font-size: 0.7rem; opacity: 0.8; letter-spacing: 1px; display: block; }
+.summary-value { font-size: 1.8rem; font-weight: 800; }
+.summary-divider { width: 1px; background: rgba(255,255,255,0.2); margin: 5px 0; }
+
+/* Controles de Lista */
+.list-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.list-title { font-size: 1.2rem; font-weight: 700; margin: 0; color: #333; }
+
+/* Cards de Evaluación Modernas */
+.eval-card {
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-left: 6px solid #ccc; /* Color por defecto */
+}
+
+/* Colores dinámicos (los usaremos en el JS) */
+.card-positive { border-left-color: #2dd36f; } /* Verde */
+.card-neutral { border-left-color: #ffc409; }  /* Amarillo */
+.card-negative { border-left-color: #eb445a; }  /* Rojo */
+
+.eval-icon {
+  font-size: 2rem;
+  margin-right: 15px;
+}
+
+.eval-info { flex: 1; }
+.eval-name { font-weight: 700; font-size: 1rem; color: #222; margin: 0; }
+.eval-date { font-size: 0.8rem; color: #888; margin: 2px 0 0 0; }
+
+.eval-score {
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #f4f5f8;
+}
+
+.card-positive { border-left-color: #2dd36f !important; }
+.card-neutral { border-left-color: #ffc409 !important; }
+.card-negative { border-left-color: #eb445a !important; }
+
+/* Para que el fondo de la pantalla no sea blanco puro y las cards resalten */
+ion-content {
+  --background: #f8f9fa;
+}
+
+/* Estilos para Pantalla Agregar */
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 10px;
+}
+
+.form-icon {
+  font-size: 64px;
+}
+
+.form-header h2 {
+  font-weight: 800;
+  margin: 10px 0 5px 0;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.date-container {
+  margin-top: 10px;
+}
+
+/* Estilizamos el botón de fecha de Ionic para que combine */
+ion-datetime-button {
+  --background: #f4f5f8;
+  --color: var(--ion-color-primary);
+  font-weight: bold;
+}
+
+/* Estilos para Pantalla Filtro */
+.filter-toolbar {
+  background: var(--ion-color-primary);
+  padding: 10px 15px 20px 15px;
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+}
+
+ion-segment {
+  --background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+}
+
+ion-segment-button {
+  --color: #ffffff;
+  --color-checked: var(--ion-color-primary);
+  --background-checked: #ffffff;
+  font-weight: 600;
+}
+
+.filter-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 5px;
+}
+
+.filter-status p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+
+.results-container {
+  margin-top: 10px;
+}
+
+/* Estilos para el Mapa Profesional */
+.map-wrapper {
+  position: relative;
+  height: 70vh; /* Ocupa el 70% de la pantalla */
+  margin: 15px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border: 1px solid #ddd;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+}
+
+.map-info-overlay {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 1000; /* Por encima del mapa */
+}
+
+.map-info-overlay ion-badge {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  --background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px); /* Efecto cristal esmerilado */
+}
+
+.map-tip {
+  color: #666;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+/* Personalización de los Popups de Leaflet para que parezcan Ionic */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  font-family: inherit !important;
+  padding: 5px !important;
+}
+
+.leaflet-popup-tip {
+  display: none; /* Quitamos la flechita vieja */
+}
+
+.map-bottom-sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+  box-shadow: 0 -10px 25px rgba(0,0,0,0.1);
+  z-index: 1000;
+  padding: 20px;
+  transition: transform 0.4s cubic-bezier(0.36, 0.66, 0.04, 1);
+  transform: translateY(105%); /* Escondido por defecto */
+}
+
+/* Clase para mostrar el panel */
+.map-bottom-sheet.active {
+  transform: translateY(0);
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.sheet-header h3 {
+  margin: 0;
+  font-weight: 800;
+  color: #222;
+}
+
+/* Estilos para el Menú Lateral */
+.menu-header-toolbar {
+  --padding-top: 30px;
+  --padding-bottom: 30px;
+  --padding-start: 20px;
+}
+
+.user-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar-container img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  background: white;
+}
+
+.user-info h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+  color: white;
+}
+
+.user-info p {
+  font-size: 0.85rem;
+  margin: 4px 0 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+}
+
+.menu-items-container {
+  padding: 15px;
+}
+
+/* Estilo para los ítems del menú (inyectados por JS) */
+#menu-opciones ion-item {
+  --border-radius: 12px;
+  margin-bottom: 8px;
+  --background-hover: rgba(56, 128, 255, 0.1);
+  font-weight: 500;
+}
+
+#menu-opciones ion-icon {
+  margin-right: 15px;
+  color: var(--ion-color-primary);
+}
+
+.logout-item {
+  margin: 10px 15px 20px 15px;
+  --border-radius: 12px;
+  --background: #fff5f5;
+  font-weight: bold;
+}
+
+/* Estilos para el Menú Hamburguesa */
+.menu-custom-list ion-item {
+  --border-radius: 12px;
+  margin: 4px 12px;
+  --background-hover: rgba(var(--ion-color-primary-rgb), 0.08);
+  font-weight: 500;
+}
+
+.menu-custom-list ion-icon {
+  margin-right: 12px;
+  color: var(--ion-color-primary);
+  font-size: 1.4rem;
+}
+
+.logout-button {
+  --background: #fff5f5;
+  margin: 15px;
+  --border-radius: 12px;
+  font-weight: 700;
+}
+
+.avatar-circle {
+  background: rgba(255, 255, 255, 0.2);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 2px solid white;
+}
+    </style>
+  </head>
+
+  <body>
+    <ion-app>
+      <ion-router id="ruteo">
+        <ion-route url="/" component="page-home"></ion-route>
+        <ion-route url="/registro" component="page-registro"></ion-route>
+        <ion-route url="/login" component="page-login"></ion-route>
+        <ion-route
+          url="/ver-evaluaciones"
+          component="page-listar-evaluaciones"
+        ></ion-route>
+        <ion-route
+          url="/agregar-evaluacion"
+          component="page-agregar-evaluacion"
+        ></ion-route>
+        <ion-route
+          url="/filtro-evaluaciones"
+          component="page-filtro-evaluaciones"
+        ></ion-route>
+        <ion-route url="/mapa" component="page-mapa"></ion-route>
+      </ion-router>
+
+      <ion-nav
+        id="main-content"
+        animated="true"
+        root="page-home"
+        swipe-gesture="true"
+      ></ion-nav>
+
+ <ion-menu side="start" menu-id="first" content-id="main-content" id="menu">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title id="menu-user-name">Hola!</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ion-list id="menu-opciones"></ion-list>
+    
+    <ion-item button id="btnLogOutMenu" style="display:none" onclick="ConfirmarLogOut()">
+  <ion-icon slot="start" name="log-out"></ion-icon>
+  <ion-label>Salir</ion-label>
+</ion-item>
+  </ion-content>
+</ion-menu>
+     <page-home class="ion-page" id="pantalla-home">
+  <ion-content scroll-y="false" class="home-main">
+    
+    <div class="home-overlay">
+      <div class="home-content">
+        
+        <div class="logo-container">
+          <img src="img/logo.png" class="home-logo" alt="Goalify Logo" />
+        </div>
+
+        <ion-text color="light">
+          <h1 class="home-title">Goalify</h1>
+          <p class="home-subtitle">Tu progreso no es casualidad, es constancia. Empieza a medir tus objetivos hoy.</p>
+        </ion-text>
+
+        <div class="home-buttons">
+          <ion-button expand="block" shape="round" color="light" class="btn-primary" href="/registro">
+            Crear cuenta
+          </ion-button>
+          <ion-button expand="block" shape="round" fill="outline" color="light" class="btn-secondary" href="/login">
+            Ya tengo cuenta
+          </ion-button>
+        </div>
+
+      </div>
+    </div>
+
+  </ion-content>
+</page-home>
+
+        <style>
+          .centrada {
+            display: block;
+            margin: 10% auto 0 auto;
+            max-width: 80%;
+          }
+        </style>
+      </page-home>
+
+      <page-registro class="ion-page" id="pantalla-registro" style="display: none">
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button default-href="/"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Nueva Cuenta</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <div class="login-container">
+      <div class="login-header">
+        <ion-icon name="rocket-outline" class="login-avatar"></ion-icon>
+        <h1>Únete a Goalify</h1>
+        <p>Estás a un paso de empezar a trackear tus metas físicas.</p>
+      </div>
+
+      <ion-list lines="none" class="login-list">
+        <ion-item class="custom-input">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Nombre de usuario</ion-label>
+          <ion-input type="text" id="txtRegistroNombre" placeholder="Ej: JuanPerez23"></ion-input>
+        </ion-item>
+
+        <ion-item class="custom-input">
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Contraseña</ion-label>
+          <ion-input type="password" id="txtRegistroPassword" placeholder="Crea una clave segura"></ion-input>
+        </ion-item>
+
+        <ion-item class="custom-input select-item">
+          <ion-icon name="earth-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Tu País</ion-label>
+          <ion-select id="slcRegistroPais" placeholder="Selecciona donde vives" toggle-icon="chevron-down-outline" interface="action-sheet">
+            </ion-select>
+        </ion-item>
+
+        <div class="login-actions">
+          <ion-button expand="block" id="btnRegistrarse" class="btn-login" shape="round">
+            Crear mi cuenta
+          </ion-button>
+          
+          <p class="login-footer">
+            ¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
+          </p>
+        </div>
+      </ion-list>
+    </div>
+  </ion-content>
+</page-registro>
+
+      <page-login class="ion-page" id="pantalla-login" style="display: none">
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button default-href="/"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Ingreso</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <div class="login-container">
+      <div class="login-header">
+        <ion-icon name="person-circle-outline" class="login-avatar"></ion-icon>
+        <h1>¡Hola de nuevo!</h1>
+        <p>Ingresa tus credenciales para continuar midiendo tus metas.</p>
+      </div>
+
+      <ion-list lines="none" class="login-list">
+        <ion-item class="custom-input">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Nombre de usuario</ion-label>
+          <ion-input type="text" id="txtLoginNombre" placeholder="Tu usuario..."></ion-input>
+        </ion-item>
+
+        <ion-item class="custom-input">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Contraseña</ion-label>
+          <ion-input type="password" id="txtLoginPassword" placeholder="••••••••"></ion-input>
+        </ion-item>
+
+        <div class="login-actions">
+          <ion-button expand="block" id="btnLogin" class="btn-login" shape="round">
+            Entrar a mi cuenta
+          </ion-button>
+          
+          <p class="login-footer">
+            ¿No tienes cuenta? <a href="/registro">Regístrate aquí</a>
+          </p>
+        </div>
+      </ion-list>
+    </div>
+  </ion-content>
+</page-login>
+
+      <page-listar-evaluaciones class="ion-page" id="pantalla-listar-evaluaciones" style="display: none">
+  <ion-header class="ion-no-border">
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Mi Progreso</ion-title>
+    </ion-toolbar>
+    
+    <div class="summary-header">
+      <div class="summary-card">
+        <span class="summary-label">PROMEDIO GLOBAL</span>
+        <span class="summary-value" id="puntajeGlobalListar">--</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-card">
+        <span class="summary-label">LOGRO DE HOY</span>
+        <span class="summary-value" id="puntajeDiarioListar">--</span>
+      </div>
+    </div>
+  </ion-header>
+
+  <ion-content class="ion-padding bg-light">
+    <div class="list-controls">
+      <h2 class="list-title">Historial</h2>
+      <ion-button fill="clear" size="small" href="/filtro-evaluaciones">
+        <ion-icon slot="icon-only" name="options-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div id="lista-evaluaciones">
+      </div>
+
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button href="/agregar-evaluacion">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </ion-content>
+</page-listar-evaluaciones>
+
+     <page-filtro-evaluaciones class="ion-page" id="pantalla-filtro-evaluaciones" style="display: none">
+  <ion-header class="ion-no-border">
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Análisis de Tiempo</ion-title>
+    </ion-toolbar>
+
+    <div class="filter-toolbar">
+      <ion-segment id="slcRangoFechas" value="todo" mode="ios">
+        <ion-segment-button value="semana">
+          <ion-label>7 días</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="mes">
+          <ion-label>Mes</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="todo">
+          <ion-label>Todo</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+  </ion-header>
+
+  <ion-content class="ion-padding bg-light">
+    <div class="filter-status">
+      <p id="txtResumenFiltro">Mostrando todas tus evaluaciones</p>
+      <ion-button fill="solid" size="small" id="btnAplicarFiltro" shape="round">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Actualizar
+      </ion-button>
+    </div>
+
+    <div id="lista-evaluaciones-filtradas" class="results-container">
+      </div>
+
+    <div style="padding-bottom: 50px"></div>
+  </ion-content>
+</page-filtro-evaluaciones>
+
+     <page-agregar-evaluacion class="ion-page" id="pantalla-alta-evaluacion" style="display: none">
+  <ion-header class="ion-no-border">
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Nueva Meta</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding bg-light">
+    <div class="form-container">
+      <div class="form-header">
+        <ion-icon name="add-circle-outline" color="primary" class="form-icon"></ion-icon>
+        <h2>Registra tu logro</h2>
+        <p>Selecciona un objetivo y califica tu desempeño.</p>
+      </div>
+
+      <ion-list lines="none" class="login-list">
+        
+        <ion-item class="custom-input select-item">
+          <ion-icon name="target-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Objetivo</ion-label>
+          <ion-select id="slcObjetivos" placeholder="¿Qué actividad realizaste?" interface="action-sheet">
+            </ion-select>
+        </ion-item>
+
+        <ion-item class="custom-input">
+          <ion-icon name="star-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Calificación (-5 a 5)</ion-label>
+          <ion-input type="number" id="nmbCalificacion" placeholder="0" min="-5" max="5"></ion-input>
+        </ion-item>
+
+        <div class="date-container">
+          <ion-item class="custom-input">
+            <ion-icon name="calendar-outline" slot="start"></ion-icon>
+            <ion-label>Fecha del registro</ion-label>
+            <ion-datetime-button datetime="datetimeFechaEvaluacion"></ion-datetime-button>
+          </ion-item>
+          
+          <ion-modal id="modal-fecha" [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="datetimeFechaEvaluacion" presentation="date" locale="es-ES"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+
+        <div class="login-actions">
+          <ion-button expand="block" id="btnAgregarEvaluacion" class="btn-login" shape="round">
+            <ion-icon slot="start" name="save-outline"></ion-icon>
+            Guardar Evaluación
+          </ion-button>
+        </div>
+      </ion-list>
+    </div>
+  </ion-content>
+</page-agregar-evaluacion>
+<page-mapa class="ion-page" id="pantalla-mapa" style="display: none">
+  <ion-header class="ion-no-border">
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Comunidad Global</ion-title>
+    </ion-toolbar>
+
+    <div class="summary-header">
+      <div class="summary-card">
+        <span class="summary-label">MI SCORE GLOBAL</span>
+        <span class="summary-value" id="puntajeGlobalMapa">--</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-card">
+        <span class="summary-label">RANGO DIARIO</span>
+        <span class="summary-value" id="puntajeDiarioMapa">--</span>
+      </div>
+    </div>
+  </ion-header>
+
+  <ion-content class="bg-light" scroll-y="false">
+    <div class="map-wrapper">
+      <div class="map-info-overlay">
+        <ion-badge color="dark" mode="ios">
+          <ion-icon name="people-outline" style="margin-right: 5px;"></ion-icon> 
+          Usuarios por país
+        </ion-badge>
+      </div>
+      
+      <div id="map"></div>
+
+      <div id="country-details-sheet" class="map-bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content">
+          <div class="sheet-header">
+            <h3 id="sheet-country-name">Selecciona un país</h3>
+            <ion-badge color="primary" id="sheet-user-count">0 Usuarios</ion-badge>
+          </div>
+          <p id="sheet-message">Toca un marcador en el mapa para ver los detalles de la comunidad en esa región.</p>
+          <ion-button fill="clear" size="small" onclick="cerrarPanelMapa()" id="btnCerrarSheet">
+            Cerrar
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ion-padding-horizontal">
+      <p class="map-tip">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        Explora el mapa para ver el alcance de Goalify.
+      </p>
+    </div>
+  </ion-content>
+</page-mapa>
+      <ion-alert-controller></ion-alert-controller>
+      <ion-loading-controller></ion-loading-controller>
+      <ion-toast-controller></ion-toast-controller>
+      <ion-action-sheet-controller></ion-action-sheet-controller>
+      <ion-popover-controller></ion-popover-controller>
+      <ion-modal-controller></ion-modal-controller>
+    </ion-app>
+
+    <script src="js/codigo.js"></script>
+  </body>
+</html>

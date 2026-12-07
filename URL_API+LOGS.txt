@@ -1,0 +1,6 @@
+URL API
+https://documenter.getpostman.com/view/8171328/2sAYdmjnDP
+
+USERS
+I.EGOZCUE PASS Abcd123
+ICER_10 PASS Abcd1234.
