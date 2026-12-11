@@ -1,927 +1,2239 @@
+
+
+//HTML OFC
+
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Goalify</title>
-
-    <script
-      type="module"
-      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"
-    ></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css"
-    />
-
-    <script
-      type="module"
-      src="https://cdn.jsdelivr.net/npm/@ionic/pwa-elements@latest/dist/esm/index.js"
-    ></script>
-    <script
-      nomodule
-      src="https://cdn.jsdelivr.net/npm/@ionic/pwa-elements@latest/dist/index.js"
-    ></script>
-
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
-      integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
-      crossorigin=""
-    />
-
-    <script
-      src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
-      integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
-      crossorigin=""
-    ></script>
-
-    <style>
-      #map {
-        height: 100%;
-      }
-      /* Estilos para el Home Profesional */
-.home-main {
-  /* Imagen de fondo profesional - Personas entrenando */
-  --background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop') no-repeat center center / cover;
-}
-
-.home-overlay {
-  /* Capa oscura para que el texto sea legible */
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.2) 100%);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* Elementos abajo para fácil acceso con el pulgar */
-  padding: 30px;
-}
-
-.home-content {
-  margin-bottom: 40px;
-  text-align: center;
-}
-
-.logo-container {
-  margin-bottom: 20px;
-}
-
-.home-logo {
-  max-width: 120px;
-  filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.5));
-}
-
-.home-title {
-  font-size: 3rem;
-  font-weight: 800;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-}
-
-.home-subtitle {
-  font-size: 1.1rem;
-  margin-top: 10px;
-  margin-bottom: 40px;
-  line-height: 1.4;
-  font-weight: 300;
-  opacity: 0.9;
-}
-
-.home-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.btn-primary {
-  --background: #ffffff;
-  --color: #000;
-  font-weight: 700;
-  height: 56px;
-  --box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-.btn-secondary {
-  height: 56px;
-  font-weight: 600;
-  --border-width: 2px;
-}
-
-/* Estilos para el Login */
-.login-container {
-  max-width: 400px;
-  margin: 0 auto;
-  padding-top: 20px;
-}
-
-.login-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.login-avatar {
-  font-size: 80px;
-  color: var(--ion-color-primary);
-  margin-bottom: 10px;
-}
-
-.login-header h1 {
-  font-weight: 800;
-  font-size: 1.8rem;
-  margin: 0;
-}
-
-.login-header p {
-  color: #666;
-  margin-top: 8px;
-}
-
-.login-list {
-  background: transparent;
-}
-
-/* El truco para inputs modernos */
-.custom-input {
-  --background: #f4f5f8;
-  --border-radius: 12px;
-  margin-bottom: 20px;
-  padding-inline-start: 15px;
-  --padding-start: 10px;
-  --highlight-height: 0; /* Quitamos la línea de abajo de Ionic */
-}
-
-.custom-input ion-icon {
-  color: var(--ion-color-primary);
-  margin-right: 10px;
-  margin-top: 15px;
-}
-
-.custom-input ion-label {
-  font-weight: 600;
-  font-size: 0.85rem !important;
-  color: #444 !important;
-  transform: translateY(5px) !important;
-}
-
-.custom-input ion-input {
-  --padding-top: 15px;
-}
-
-.btn-login {
-  margin-top: 30px;
-  height: 55px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  --box-shadow: 0 4px 12px rgba(56, 128, 255, 0.3);
-}
-
-.login-footer {
-  text-align: center;
-  margin-top: 25px;
-  font-size: 0.95rem;
-  color: #666;
-}
-
-.login-footer a {
-  color: var(--ion-color-primary);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-/* Ajustes específicos para el Registro */
-.select-item {
-  --padding-top: 10px;
-  --padding-bottom: 10px;
-}
-
-/* Estilizamos el select para que no parezca el de sistema por defecto */
-ion-select {
-  width: 100%;
-  --placeholder-color: #999;
-  --placeholder-opacity: 1;
-  font-size: 0.95rem;
-}
-
-/* Animación simple para el icono de cohete */
-.login-avatar {
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
-/* Dashboard Header */
-.summary-header {
-  background: var(--ion-color-primary);
-  display: flex;
-  justify-content: space-around;
-  padding: 15px 10px 25px 10px;
-  color: white;
-  text-align: center;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
-}
-
-.summary-card { flex: 1; }
-.summary-label { font-size: 0.7rem; opacity: 0.8; letter-spacing: 1px; display: block; }
-.summary-value { font-size: 1.8rem; font-weight: 800; }
-.summary-divider { width: 1px; background: rgba(255,255,255,0.2); margin: 5px 0; }
-
-/* Controles de Lista */
-.list-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-.list-title { font-size: 1.2rem; font-weight: 700; margin: 0; color: #333; }
-
-/* Cards de Evaluación Modernas */
-.eval-card {
-  background: white;
-  border-radius: 16px;
-  margin-bottom: 12px;
-  padding: 15px;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  border-left: 6px solid #ccc; /* Color por defecto */
-}
-
-/* Colores dinámicos (los usaremos en el JS) */
-.card-positive { border-left-color: #2dd36f; } /* Verde */
-.card-neutral { border-left-color: #ffc409; }  /* Amarillo */
-.card-negative { border-left-color: #eb445a; }  /* Rojo */
-
-.eval-icon {
-  font-size: 2rem;
-  margin-right: 15px;
-}
-
-.eval-info { flex: 1; }
-.eval-name { font-weight: 700; font-size: 1rem; color: #222; margin: 0; }
-.eval-date { font-size: 0.8rem; color: #888; margin: 2px 0 0 0; }
-
-.eval-score {
-  font-size: 1.2rem;
-  font-weight: 800;
-  padding: 5px 12px;
-  border-radius: 10px;
-  background: #f4f5f8;
-}
-
-.card-positive { border-left-color: #2dd36f !important; }
-.card-neutral { border-left-color: #ffc409 !important; }
-.card-negative { border-left-color: #eb445a !important; }
-
-/* Para que el fondo de la pantalla no sea blanco puro y las cards resalten */
-ion-content {
-  --background: #f8f9fa;
-}
-
-/* Estilos para Pantalla Agregar */
-.form-container {
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.form-header {
-  text-align: center;
-  margin-bottom: 30px;
-  margin-top: 10px;
-}
-
-.form-icon {
-  font-size: 64px;
-}
-
-.form-header h2 {
-  font-weight: 800;
-  margin: 10px 0 5px 0;
-}
-
-.form-header p {
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.date-container {
-  margin-top: 10px;
-}
-
-/* Estilizamos el botón de fecha de Ionic para que combine */
-ion-datetime-button {
-  --background: #f4f5f8;
-  --color: var(--ion-color-primary);
-  font-weight: bold;
-}
-
-/* Estilos para Pantalla Filtro */
-.filter-toolbar {
-  background: var(--ion-color-primary);
-  padding: 10px 15px 20px 15px;
-  border-bottom-left-radius: 25px;
-  border-bottom-right-radius: 25px;
-}
-
-ion-segment {
-  --background: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-}
-
-ion-segment-button {
-  --color: #ffffff;
-  --color-checked: var(--ion-color-primary);
-  --background-checked: #ffffff;
-  font-weight: 600;
-}
-
-.filter-status {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 15px 5px;
-}
-
-.filter-status p {
-  font-size: 0.9rem;
-  color: #666;
-  margin: 0;
-  font-weight: 500;
-}
-
-.results-container {
-  margin-top: 10px;
-}
-
-/* Estilos para el Mapa Profesional */
-.map-wrapper {
-  position: relative;
-  height: 70vh; /* Ocupa el 70% de la pantalla */
-  margin: 15px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  border: 1px solid #ddd;
-}
-
-#map {
-  height: 100%;
-  width: 100%;
-  z-index: 1;
-}
-
-.map-info-overlay {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 1000; /* Por encima del mapa */
-}
-
-.map-info-overlay ion-badge {
-  padding: 8px 12px;
-  font-size: 0.8rem;
-  --background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px); /* Efecto cristal esmerilado */
-}
-
-.map-tip {
-  color: #666;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
-}
-
-/* Personalización de los Popups de Leaflet para que parezcan Ionic */
-.leaflet-popup-content-wrapper {
-  border-radius: 12px !important;
-  font-family: inherit !important;
-  padding: 5px !important;
-}
-
-.leaflet-popup-tip {
-  display: none; /* Quitamos la flechita vieja */
-}
-
-.map-bottom-sheet {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  border-top-left-radius: 25px;
-  border-top-right-radius: 25px;
-  box-shadow: 0 -10px 25px rgba(0,0,0,0.1);
-  z-index: 1000;
-  padding: 20px;
-  transition: transform 0.4s cubic-bezier(0.36, 0.66, 0.04, 1);
-  transform: translateY(105%); /* Escondido por defecto */
-}
-
-/* Clase para mostrar el panel */
-.map-bottom-sheet.active {
-  transform: translateY(0);
-}
-
-.sheet-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.sheet-header h3 {
-  margin: 0;
-  font-weight: 800;
-  color: #222;
-}
-
-/* Estilos para el Menú Lateral */
-.menu-header-toolbar {
-  --padding-top: 30px;
-  --padding-bottom: 30px;
-  --padding-start: 20px;
-}
-
-.user-profile-section {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.avatar-container img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  background: white;
-}
-
-.user-info h2 {
-  font-size: 1.2rem;
-  font-weight: 800;
-  margin: 0;
-  color: white;
-}
-
-.user-info p {
-  font-size: 0.85rem;
-  margin: 4px 0 0 0;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 300;
-}
-
-.menu-items-container {
-  padding: 15px;
-}
-
-/* Estilo para los ítems del menú (inyectados por JS) */
-#menu-opciones ion-item {
-  --border-radius: 12px;
-  margin-bottom: 8px;
-  --background-hover: rgba(56, 128, 255, 0.1);
-  font-weight: 500;
-}
-
-#menu-opciones ion-icon {
-  margin-right: 15px;
-  color: var(--ion-color-primary);
-}
-
-.logout-item {
-  margin: 10px 15px 20px 15px;
-  --border-radius: 12px;
-  --background: #fff5f5;
-  font-weight: bold;
-}
-
-/* Estilos para el Menú Hamburguesa */
-.menu-custom-list ion-item {
-  --border-radius: 12px;
-  margin: 4px 12px;
-  --background-hover: rgba(var(--ion-color-primary-rgb), 0.08);
-  font-weight: 500;
-}
-
-.menu-custom-list ion-icon {
-  margin-right: 12px;
-  color: var(--ion-color-primary);
-  font-size: 1.4rem;
-}
-
-.logout-button {
-  --background: #fff5f5;
-  margin: 15px;
-  --border-radius: 12px;
-  font-weight: 700;
-}
-
-.avatar-circle {
-  background: rgba(255, 255, 255, 0.2);
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-  border: 2px solid white;
-}
-    </style>
-  </head>
-
-  <body>
-    <ion-app>
-      <ion-router id="ruteo">
-        <ion-route url="/" component="page-home"></ion-route>
-        <ion-route url="/registro" component="page-registro"></ion-route>
-        <ion-route url="/login" component="page-login"></ion-route>
-        <ion-route
-          url="/ver-evaluaciones"
-          component="page-listar-evaluaciones"
-        ></ion-route>
-        <ion-route
-          url="/agregar-evaluacion"
-          component="page-agregar-evaluacion"
-        ></ion-route>
-        <ion-route
-          url="/filtro-evaluaciones"
-          component="page-filtro-evaluaciones"
-        ></ion-route>
-        <ion-route url="/mapa" component="page-mapa"></ion-route>
-      </ion-router>
-
-      <ion-nav
-        id="main-content"
-        animated="true"
-        root="page-home"
-        swipe-gesture="true"
-      ></ion-nav>
-
- <ion-menu side="start" menu-id="first" content-id="main-content" id="menu">
-  <ion-header>
-    <ion-toolbar color="primary">
-      <ion-title id="menu-user-name">Hola!</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  <ion-content>
-    <ion-list id="menu-opciones"></ion-list>
-    
-    <ion-item button id="btnLogOutMenu" style="display:none" onclick="ConfirmarLogOut()">
-  <ion-icon slot="start" name="log-out"></ion-icon>
-  <ion-label>Salir</ion-label>
-</ion-item>
-  </ion-content>
-</ion-menu>
-     <page-home class="ion-page" id="pantalla-home">
-  <ion-content scroll-y="false" class="home-main">
-    
-    <div class="home-overlay">
-      <div class="home-content">
-        
-        <div class="logo-container">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1a2b" />
+<title>Goalify</title>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/pwa-elements@latest/dist/esm/index.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/pwa-elements@latest/dist/index.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS · "Aurora Ink" ============ */
+:root{
+  --g-bg:#F5F3EE; --g-surface:#fff; --g-surface-2:#FAF8F4; --g-text:#0b1a2b; --g-muted:#6b7077; --g-line:rgba(11,26,43,.09);
+  --g-accent:#00C7BE; --g-accent-strong:#00A39B; --g-accent-soft:#d8f6f4; --g-on-accent:#04312f;
+  --g-lime:#00C7BE; --g-ink:#0b1a2b; --g-on-ink:#EAF6F7;
+  --g-pos:#00A39B; --g-neu:#E0A93B; --g-neg:#D9534F;
+  --g-r-sm:14px; --g-r-md:20px; --g-r-lg:28px; --g-r-pill:999px;
+  --g-shadow:0 1px 2px rgba(11,26,43,.04),0 8px 24px -8px rgba(11,26,43,.10);
+  --g-shadow-modal:0 30px 90px rgba(11,26,43,.30);
+  --g-shadow-focus:0 0 0 3px rgba(0,199,190,.28);
+  --g-ease:cubic-bezier(.22,1,.36,1); --g-dur:.62s; --g-tabbar-h:64px; --g-content-max:680px; --g-page-pad:16px;
+  --g-glass:rgba(255,255,255,.78);
+  --g-font-head:"Bricolage Grotesque",system-ui,sans-serif; --g-font-body:"DM Sans",system-ui,sans-serif;
+  --ion-font-family:var(--g-font-body); --ion-background-color:var(--g-bg); --ion-text-color:var(--g-text);
+  --ion-color-primary:#00C7BE; --ion-color-primary-rgb:0,199,190; --ion-color-primary-contrast:#04312f;
+  --ion-color-primary-shade:#00AEA7; --ion-color-primary-tint:#1ACBC4;
+}
+@media (prefers-color-scheme:dark){:root{
+  --g-bg:#0b1a2b; --g-surface:#12263d; --g-surface-2:#183049; --g-text:#EAF6F7; --g-muted:#8fa6b3; --g-line:rgba(234,246,247,.09);
+  --g-accent-soft:rgba(0,199,190,.16); --g-accent-strong:#2EE0D6; --g-glass:rgba(18,38,61,.76);
+  --g-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -10px rgba(0,0,0,.55); --ion-background-color:#0b1a2b; --ion-text-color:#EAF6F7;
+}}
+*{-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,.home-title,.list-title{font-family:var(--g-font-head);font-weight:800;letter-spacing:-.02em;color:var(--g-text)}
+html,body{background:var(--g-bg)}
+body.goalify-starting{overflow:hidden}
+ion-content{--background:var(--g-bg);--color:var(--g-text)}
+body.has-tabbar ion-content{--padding-bottom:calc(var(--g-tabbar-h) + env(safe-area-inset-bottom) + 28px)}
+:focus-visible{outline:none;box-shadow:var(--g-shadow-focus)}
+
+/* Entrada suave de aplicación y vistas */
+.goalify-splash{position:fixed;inset:0;z-index:30000;display:grid;place-items:center;background:var(--g-bg);opacity:1;visibility:visible;
+  transition:opacity .72s var(--g-ease),visibility 0s linear .72s}
+.goalify-splash.is-hidden{opacity:0;visibility:hidden}
+.goalify-splash-content{display:grid;place-items:center;animation:splashIn .85s var(--g-ease) both}
+.goalify-splash img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,163,155,.18));animation:splashBreath 2.2s ease-in-out infinite}
+.goalify-splash span{margin-top:14px;color:var(--g-muted);font:700 .72rem var(--g-font-body);letter-spacing:.16em;text-transform:uppercase}
+@keyframes splashIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes splashBreath{50%{transform:scale(1.055)}}
+.ion-page.goalify-page-enter{animation:pageIn .58s var(--g-ease) both}
+.ion-page.goalify-page-leave{z-index:-1;pointer-events:none;animation:pageOut .22s ease forwards}
+@keyframes pageIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.992)}to{opacity:1;transform:none}}
+@keyframes pageOut{to{opacity:0;transform:translate3d(0,-5px,0) scale(.996)}}
+
+/* ============ OVERLAYS ============ */
+.goalify-toast-stack{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;z-index:20000;width:min(calc(100% - 24px),440px);transform:translateX(-50%);pointer-events:none}
+.goalify-toast{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:10px 16px 10px 10px;border-radius:var(--g-r-pill);background:var(--g-ink);color:#fff;
+  box-shadow:0 16px 40px rgba(0,0,0,.28);animation:toastIn .5s var(--g-ease) both}
+.goalify-toast.success .goalify-toast-icon{background:var(--g-accent);color:var(--g-on-accent)}
+.goalify-toast.warning .goalify-toast-icon{background:var(--g-neu);color:#2b1d00}
+.goalify-toast.danger .goalify-toast-icon{background:var(--g-neg);color:#fff}
+.goalify-toast-icon{display:grid;width:32px;height:32px;place-items:center;flex:none;border-radius:50%;background:rgba(255,255,255,.16);font-weight:800}
+.goalify-toast-copy{flex:1;min-width:0;font-size:.85rem;line-height:1.3}
+.goalify-toast.is-leaving{animation:toastOut .28s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px) scale(.96)}}
+.goalify-loading{position:fixed;inset:0;z-index:19999;display:grid;place-items:center;background:color-mix(in srgb,var(--g-bg) 70%,transparent);backdrop-filter:blur(10px);opacity:0;animation:loadingIn .2s ease forwards}
+.goalify-loading-card{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:var(--g-r-pill);background:var(--g-surface);box-shadow:var(--g-shadow-modal);font:800 .88rem var(--g-font-head);color:var(--g-text)}
+.goalify-spinner{width:30px;height:30px;border:3px solid var(--g-accent-soft);border-top-color:var(--g-accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes loadingIn{to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
+
+.goalify-confirm,#pantalla-habitos .activity-dialog{border:0;padding:0;border-radius:var(--g-r-lg);background:var(--g-surface);color:var(--g-text);box-shadow:var(--g-shadow-modal)}
+.goalify-confirm{width:min(92vw,400px);margin:auto auto 12px;opacity:0;transform:translateY(24px);transition:opacity .4s var(--g-ease),transform .4s var(--g-ease)}
+.goalify-confirm[open]{opacity:1;transform:none}
+.goalify-confirm::backdrop,#pantalla-habitos .activity-dialog::backdrop{background:rgba(5,14,24,.55);backdrop-filter:blur(6px)}
+.goalify-message{width:min(92vw,430px);padding:0;border:0;border-radius:var(--g-r-lg);background:var(--g-surface);color:var(--g-text);box-shadow:var(--g-shadow-modal);
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s var(--g-ease),transform .35s var(--g-ease)}
+.goalify-message[open]{opacity:1;transform:none}
+.goalify-message::backdrop{background:rgba(5,14,24,.58);backdrop-filter:blur(7px)}
+.message-content{padding:28px;text-align:center}
+.message-icon{display:grid;width:58px;height:58px;place-items:center;margin:0 auto 16px;border-radius:20px;background:var(--g-accent-soft);color:var(--g-accent-strong);font:800 1.55rem var(--g-font-head)}
+.message-content h2{margin:0;font-size:1.35rem}
+.message-content p{margin:9px 0 22px;color:var(--g-muted);line-height:1.55}
+.message-accept{width:100%;min-height:48px;border:0;border-radius:var(--g-r-pill);background:var(--g-accent);color:var(--g-on-accent);font:800 .9rem var(--g-font-body);cursor:pointer}
+.confirm-content{padding:26px}
+.confirm-icon{display:grid;width:52px;height:52px;place-items:center;margin-bottom:16px;border-radius:18px;background:var(--g-accent-soft);color:var(--g-accent-strong);font:800 1.4rem var(--g-font-head)}
+.confirm-icon.danger{background:rgba(229,83,75,.14);color:var(--g-neg)}
+.confirm-content h2{margin:0;font-size:1.35rem}
+.confirm-content p{margin:8px 0 24px;color:var(--g-muted);line-height:1.5}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions button{flex:1;min-height:48px;border:0;border-radius:var(--g-r-pill);font:700 .9rem var(--g-font-body);cursor:pointer}
+.confirm-cancel{background:var(--g-surface-2);color:var(--g-text)}
+.confirm-submit{background:var(--g-accent);color:var(--g-on-accent)}
+.confirm-submit.danger{background:var(--g-neg);color:#fff}
+
+/* ============ CHROME ============ */
+ion-toolbar{--background:transparent;--border-width:0;--min-height:60px;--color:var(--g-text)}
+ion-toolbar.ion-color-primary{--ion-color-base:transparent!important;--ion-color-contrast:var(--g-text)!important}
+ion-toolbar ion-title{font-family:var(--g-font-head);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+ion-menu-button,ion-back-button{--color:var(--g-text)}
+ion-header{background:linear-gradient(var(--g-bg) 70%,transparent)}
+ion-header::after{display:none}
+
+#menu::part(container){width:min(86vw,330px);border-radius:0 var(--g-r-lg) var(--g-r-lg) 0;background:var(--g-bg)}
+#menu::part(backdrop){background:rgba(5,14,24,.5);backdrop-filter:blur(5px)}
+#menu ion-toolbar{--background:transparent}
+.menu-brand{display:flex;align-items:center;gap:12px;padding:24px 18px 14px}
+.menu-brand img{width:48px;height:48px;padding:8px;object-fit:contain;border-radius:16px;background:var(--g-surface);box-shadow:var(--g-shadow)}
+.menu-brand-copy{display:grid}
+.menu-brand-copy strong{font:800 1.1rem var(--g-font-head)}
+.menu-brand-copy span{color:var(--g-muted);font-size:.76rem}
+#menu ion-list{padding:8px 12px;background:transparent}
+#menu ion-item{--background:transparent;--border-color:transparent;margin:3px 0;border-radius:var(--g-r-md);font-weight:700;font-size:.92rem;transition:background .2s,transform .3s var(--g-ease)}
+#menu ion-item:hover{--background:var(--g-accent-soft);transform:translateX(4px)}
+#menu ion-item ion-icon{margin-right:12px;color:var(--g-accent-strong)}
+#btnLogOutMenu{margin:12px;--background:rgba(229,83,75,.1);color:var(--g-neg);border-radius:var(--g-r-md)}
+
+/* Tabbar flotante */
+.g-tabbar{position:fixed;inset:auto auto 0 50%;z-index:100;--background:transparent;--border:0;width:min(calc(100% - 28px),420px);height:var(--g-tabbar-h);
+  margin-bottom:max(12px,env(safe-area-inset-bottom));padding:6px;transform:translateX(-50%);border-radius:var(--g-r-pill);
+  background:var(--g-glass);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--g-line);box-shadow:0 18px 40px -12px rgba(11,26,43,.35);
+  animation:tabbarIn .6s var(--g-ease) both}
+.g-tabbar[hidden]{display:none}
+.g-tabbar ion-tab-button{--color:var(--g-muted);--color-selected:var(--g-on-accent);--padding-top:0;--padding-bottom:0;font:700 .64rem var(--g-font-body);border-radius:var(--g-r-pill);transition:flex .4s var(--g-ease)}
+.g-tabbar ion-tab-button ion-icon{font-size:21px;margin-bottom:1px}
+.g-tabbar ion-tab-button.tab-selected{background:var(--g-accent);box-shadow:0 8px 18px -6px rgba(0,199,190,.7)}
+@keyframes tabbarIn{from{opacity:0;transform:translate(-50%,40px) scale(.94)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Resumen = mini bento */
+.summary-header{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin:2px var(--g-page-pad) 8px}
+.summary-card{padding:14px 16px;border-radius:var(--g-r-md);background:var(--g-surface);box-shadow:var(--g-shadow)}
+.summary-card:first-child{background:var(--g-ink);color:var(--g-on-ink)}
+.summary-card:first-child .summary-label{color:rgba(234,246,247,.6)}
+.summary-card:first-child .summary-value{color:var(--g-lime)}
+.summary-label{display:block;font-size:.7rem;font-weight:500;color:var(--g-muted)}
+.summary-value{display:block;margin-top:4px;font:800 2rem/1 var(--g-font-head);letter-spacing:-.03em;color:var(--g-accent-strong)}
+.summary-divider{display:none}
+
+/* ============ LISTAS ============ */
+.list-controls{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+.list-title{font-size:1.5rem;margin:0}
+.eval-card{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:12px 8px 12px 12px;background:var(--g-surface);border-radius:var(--g-r-md);box-shadow:var(--g-shadow)}
+.eval-icon{display:grid;width:48px;height:48px;place-items:center;flex:none;border-radius:16px;background:var(--g-surface-2);font-size:1.5rem}
+.card-positive .eval-icon{background:var(--g-accent-soft)}
+.card-neutral .eval-icon{background:rgba(224,169,59,.18)}
+.card-negative .eval-icon{background:rgba(229,83,75,.14)}
+.eval-info{flex:1;min-width:0}
+.eval-name{margin:0;font-weight:700;font-size:.96rem}
+.eval-date{margin:2px 0 0;font-size:.78rem;color:var(--g-muted)}
+.eval-score{min-width:44px;padding:6px 12px;border-radius:var(--g-r-pill);text-align:center;font:800 1rem var(--g-font-head)}
+.card-positive .eval-score{background:var(--g-accent);color:var(--g-on-accent)}
+.card-neutral .eval-score{background:var(--g-neu);color:#2b1d00}
+.card-negative .eval-score{background:var(--g-neg);color:#fff}
+ion-fab{bottom:calc(var(--g-tabbar-h) + env(safe-area-inset-bottom) + 26px)}
+ion-fab-button{--background:var(--g-lime);--color:var(--g-ink);--box-shadow:0 12px 26px -8px rgba(0,199,190,.55)}
+
+ion-segment{--background:var(--g-surface);background:var(--g-surface);border-radius:var(--g-r-pill);padding:4px;box-shadow:var(--g-shadow)}
+ion-segment-button{--color:var(--g-muted);--color-checked:var(--g-on-accent);--background-checked:var(--g-accent);--indicator-color:transparent;--border-radius:var(--g-r-pill);font-weight:700;min-height:38px}
+.filter-toolbar{padding:0 var(--g-page-pad) 8px}
+.filter-status{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}
+.filter-status p{margin:0;font-size:.88rem;color:var(--g-muted)}
+
+/* ============ AUTH / FORMS ============ */
+.login-container,.form-container{max-width:420px;margin:0 auto}
+.login-header,.form-header{margin:8px 0 26px}
+.login-header h1,.form-header h2{margin:16px 0 6px;font-size:clamp(1.7rem,7vw,2.1rem);line-height:1.08}
+.login-header p,.form-header p{margin:0;color:var(--g-muted)}
+.auth-logo{width:64px;height:64px;padding:12px;object-fit:contain;border-radius:22px;background:var(--g-surface);box-shadow:var(--g-shadow)}
+.form-icon{font-size:56px;color:var(--g-accent)}
+.login-list{background:transparent}
+.custom-input{--background:var(--g-surface);--border-radius:var(--g-r-md);--highlight-height:0;--padding-start:16px;margin-bottom:12px;border-radius:var(--g-r-md);box-shadow:var(--g-shadow);border:1.5px solid transparent;transition:border-color .25s,box-shadow .25s}
+.custom-input:focus-within{border-color:var(--g-accent);box-shadow:var(--g-shadow),var(--g-shadow-focus)}
+.custom-input ion-icon{color:var(--g-accent-strong);margin-right:10px}
+.custom-input ion-label{font-weight:700;font-size:.78rem;color:var(--g-muted)}
+ion-select{width:100%}
+ion-datetime-button{--background:var(--g-surface-2);--color:var(--g-accent-strong);font-weight:700}
+.btn-login,.btn-primary{--background:var(--g-accent);--color:var(--g-on-accent);--border-radius:var(--g-r-pill);--box-shadow:0 14px 28px -10px rgba(0,199,190,.7);font:800 1rem var(--g-font-head);height:56px;margin-top:18px}
+.login-footer{text-align:center;margin-top:20px;color:var(--g-muted);font-size:.9rem}
+.login-footer a{color:var(--g-accent-strong);font-weight:700;text-decoration:none}
+@keyframes stagger{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stagger{animation:stagger var(--g-dur) var(--g-ease) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+
+/* ============ HOME ============ */
+.home-main{--background:#071522 url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat}
+.home-overlay{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:24px 24px max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 60% at 85% 10%,rgba(0,199,190,.45),transparent 60%),radial-gradient(80% 40% at 0% 40%,rgba(0,199,190,.22),transparent 60%),linear-gradient(to top,#071522 28%,rgba(7,21,34,.55) 75%,rgba(7,21,34,.35))}
+.home-content{margin-bottom:8px}
+.logo-container{margin-bottom:24px}
+.home-logo{width:64px;padding:12px;background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 18px 40px -10px rgba(0,199,190,.6)}
+.home-title{margin:0;font-size:clamp(2.6rem,13vw,3.6rem);line-height:.98;color:#fff;letter-spacing:-.04em}
+.home-title span{color:var(--g-lime);font-style:italic}
+.home-subtitle{max-width:32ch;margin:16px 0 28px;color:rgba(234,246,247,.78);line-height:1.5}
+.home-buttons{display:flex;flex-direction:column;gap:10px}
+.home-buttons .btn-primary{--background:var(--g-lime);--color:var(--g-ink);--box-shadow:0 16px 30px -10px rgba(0,199,190,.55);margin-top:0}
+.btn-secondary{height:56px;font:700 .95rem var(--g-font-body);--border-width:1.5px;--border-radius:var(--g-r-pill);--border-color:rgba(255,255,255,.4);--color:#fff}
+
+/* ============ MAPA ============ */
+.map-wrapper{position:relative;height:60vh;margin:8px var(--g-page-pad);border-radius:var(--g-r-lg);overflow:hidden;box-shadow:var(--g-shadow)}
+#map{height:100%;width:100%;z-index:1}
+.map-info-overlay{position:absolute;top:12px;left:12px;z-index:1000}
+.map-info-overlay ion-badge{padding:8px 14px;--background:var(--g-glass);--color:var(--g-text);backdrop-filter:blur(12px);border-radius:var(--g-r-pill)}
+.user-count-marker{border:0;background:transparent}
+.user-count-marker span{display:grid;width:40px;height:40px;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--g-ink);box-shadow:0 0 0 6px rgba(0,199,190,.28);color:var(--g-lime);font:800 .85rem var(--g-font-head)}
+.map-tip{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.82rem;color:var(--g-muted)}
+.map-bottom-sheet{position:absolute;inset:auto 8px 8px;z-index:1000;padding:12px 18px 14px;background:var(--g-glass);backdrop-filter:blur(20px);border-radius:var(--g-r-lg);box-shadow:var(--g-shadow-modal);transform:translateY(120%);transition:transform var(--g-dur) var(--g-ease)}
+.map-bottom-sheet.active{transform:none}
+.sheet-handle{width:38px;height:4px;margin:0 auto 12px;border-radius:var(--g-r-pill);background:var(--g-line)}
+.sheet-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet-header h3{margin:0}
+.map-badge-icon{margin-right:5px}
+.filter-spacer{height:50px}
+.empty-state-message{text-align:center;padding:40px 20px;color:var(--g-muted)}
+.empty-state-message ion-icon{font-size:56px}
+.error-message{text-align:center;color:var(--g-neg)}
+.loading-card{opacity:.6;padding:15px}
+.loading-avatar{width:44px;height:44px;border-radius:16px}
+.loading-copy{flex:1;margin-left:12px}
+.loading-line-main{width:60%;height:14px;margin-bottom:8px}
+.loading-line-secondary{width:40%;height:10px}
+
+/* ============ HÁBITOS ============ */
+#pantalla-habitos .d-flex{display:flex}#pantalla-habitos .d-none{display:none!important}#pantalla-habitos .flex-wrap{flex-wrap:wrap}
+#pantalla-habitos .justify-content-between{justify-content:space-between}#pantalla-habitos .justify-content-end{justify-content:flex-end}
+#pantalla-habitos .align-items-center{align-items:center}#pantalla-habitos .align-items-start{align-items:flex-start}#pantalla-habitos .align-items-end{align-items:flex-end}
+#pantalla-habitos .gap-2{gap:.5rem}#pantalla-habitos .gap-3{gap:.75rem}#pantalla-habitos .mb-3{margin-bottom:1rem}#pantalla-habitos .mb-4{margin-bottom:1.5rem}
+#pantalla-habitos .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#pantalla-habitos{font-family:var(--g-font-body)}
+#pantalla-habitos .app-shell{width:100%;max-width:760px;margin:0 auto;padding:6px 16px 24px}
+#pantalla-habitos .app-header{display:none}
+#add-activity{--color:var(--g-accent-strong);font-weight:700}
+
+/* Hero oscuro */
+#pantalla-habitos .welcome-card{position:relative;display:flex;gap:16px;align-items:center;overflow:hidden;padding:24px;border-radius:var(--g-r-lg);color:var(--g-on-ink);
+  background:radial-gradient(90% 120% at 100% 0%,rgba(0,199,190,.55),transparent 60%),radial-gradient(70% 90% at 0% 100%,rgba(0,199,190,.25),transparent 60%),var(--g-ink);
+  animation:habitEnter .7s var(--g-ease) both}
+@keyframes habitEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#pantalla-habitos .welcome-copy{flex:1;min-width:0}
+#pantalla-habitos .eyebrow{margin:0 0 6px;color:var(--g-lime);font-size:.78rem;font-weight:700}
+#pantalla-habitos .welcome-card h1{margin:0;color:#fff;font-size:clamp(1.9rem,8vw,2.5rem);line-height:1;letter-spacing:-.04em}
+#pantalla-habitos .welcome-text{margin:12px 0 0;color:rgba(234,246,247,.72);font-size:.88rem;line-height:1.5}
+#pantalla-habitos .welcome-illustration{position:relative;display:grid!important;width:88px;height:88px;place-items:center;flex:none}
+#pantalla-habitos .welcome-orbit{position:absolute;inset:0;border:1.5px solid var(--g-lime);border-radius:50%;transform:rotate(-18deg) scaleY(.5);animation:orbitTurn 12s linear infinite}
+#pantalla-habitos .welcome-orbit-two{inset:10px;border-color:var(--g-accent);animation-direction:reverse;animation-duration:9s}
+@keyframes orbitTurn{to{transform:rotate(342deg) scaleY(.5)}}
+#pantalla-habitos .welcome-logo{width:46px;height:46px;padding:8px;object-fit:contain;border-radius:16px;background:#fff}
+
+#pantalla-habitos .reminder-settings{margin:12px 0;padding:16px;border-radius:var(--g-r-md);background:var(--g-surface);box-shadow:var(--g-shadow)}
+#pantalla-habitos .settings-icon{display:grid;width:42px;height:42px;place-items:center;border-radius:14px;background:var(--g-accent-soft);color:var(--g-accent-strong);font-size:1.3rem}
+#pantalla-habitos .settings-title{margin:0;font-weight:700}
+#pantalla-habitos .settings-description{margin:3px 0 0;color:var(--g-muted);font-size:.78rem;line-height:1.4}
+#pantalla-habitos .time-form{margin-left:auto}
+#pantalla-habitos .time-setting{display:grid;gap:5px;color:var(--g-muted);font-size:.72rem;font-weight:700}
+#pantalla-habitos .form-control,#pantalla-habitos .form-select{box-sizing:border-box;width:100%;border:1.5px solid var(--g-line);border-radius:var(--g-r-sm);background:var(--g-surface-2);color:var(--g-text);font:400 .95rem var(--g-font-body);outline:none;transition:border-color .2s,box-shadow .2s}
+#pantalla-habitos .form-control{padding:12px}
+#pantalla-habitos .form-select{padding:12px 32px 12px 12px}
+#pantalla-habitos .form-control:focus,#pantalla-habitos .form-select:focus{border-color:var(--g-accent);box-shadow:var(--g-shadow-focus)}
+#pantalla-habitos .time-input{width:112px}
+#pantalla-habitos .btn{display:inline-flex;min-height:44px;padding:0 20px;align-items:center;justify-content:center;border:1.5px solid transparent;border-radius:var(--g-r-pill);cursor:pointer;font:700 .86rem var(--g-font-body)}
+#pantalla-habitos .btn-outline-secondary{border-color:var(--g-line);background:transparent;color:var(--g-text)}
+#pantalla-habitos .btn-primary{background:var(--g-accent);color:var(--g-on-accent)}
+#pantalla-habitos .exact-alarm-notice{width:100%;padding:12px;border-radius:var(--g-r-sm);background:var(--g-accent-soft);font-size:.8rem}
+#pantalla-habitos .exact-alarm-notice p{margin:0 0 8px}
+
+#pantalla-habitos .section-heading{margin:22px 0 12px}
+#pantalla-habitos .section-heading .eyebrow{color:var(--g-accent-strong)}
+#pantalla-habitos .section-heading h2{margin:0;font-size:1.6rem}
+#pantalla-habitos .activity-count{margin:0;color:var(--g-muted);font-size:.8rem}
+
+/* Bento */
+#pantalla-habitos .dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pantalla-habitos .dashboard-card{position:relative;display:flex;min-height:150px;padding:16px;flex-direction:column;align-items:flex-start;border:1.5px solid transparent;border-radius:var(--g-r-md);
+  background:var(--g-surface);color:var(--g-text);box-shadow:var(--g-shadow);text-align:left;cursor:pointer;transition:transform .3s var(--g-ease),border-color .2s,background .2s;animation:habitEnter .6s var(--g-ease) both}
+#pantalla-habitos .dashboard-card:nth-child(2){animation-delay:.06s}#pantalla-habitos .dashboard-card:nth-child(3){animation-delay:.12s}#pantalla-habitos .dashboard-card:nth-child(4){animation-delay:.18s}
+#pantalla-habitos .dashboard-card:active{transform:scale(.97)}
+#pantalla-habitos .dashboard-card:first-child{grid-column:1/-1;min-height:170px;background:var(--g-accent);color:var(--g-on-accent)}
+#pantalla-habitos .dashboard-card:first-child .dashboard-card-count{font-size:4.2rem}
+#pantalla-habitos .dashboard-card:first-child .dashboard-card-icon{background:rgba(4,49,47,.14);color:var(--g-on-accent)}
+#pantalla-habitos .dashboard-card:first-child .dashboard-card-period,#pantalla-habitos .dashboard-card:first-child .dashboard-card-description,#pantalla-habitos .dashboard-card:first-child .dashboard-card-link{color:var(--g-on-accent)}
+#pantalla-habitos .dashboard-card.is-selected{border-color:var(--g-ink);box-shadow:0 0 0 3px var(--g-lime)}
+#pantalla-habitos .dashboard-card-top{display:flex;width:100%;align-items:center;justify-content:space-between}
+#pantalla-habitos .dashboard-card-icon{display:grid;width:36px;height:36px;place-items:center;border-radius:12px;background:var(--g-accent-soft);color:var(--g-accent-strong)}
+#pantalla-habitos .dashboard-card-period{font-size:.78rem;font-weight:700;color:var(--g-muted)}
+#pantalla-habitos .dashboard-card-count{margin-top:14px;font:800 2.4rem/1 var(--g-font-head);letter-spacing:-.04em}
+#pantalla-habitos .dashboard-card-description{margin-top:4px;color:var(--g-muted);font-size:.78rem}
+#pantalla-habitos .dashboard-card-link{margin-top:auto;padding-top:10px;color:var(--g-accent-strong);font-size:.78rem;font-weight:700}
+
+#pantalla-habitos .dashboard-detail{margin-top:12px;padding:18px;border-radius:var(--g-r-lg);background:var(--g-surface);box-shadow:var(--g-shadow)}
+#pantalla-habitos .dashboard-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#pantalla-habitos .dashboard-detail-heading h3{margin:0;font-size:1.4rem}
+#pantalla-habitos .dashboard-detail-description{margin:4px 0 0;color:var(--g-muted);font-size:.84rem}
+#pantalla-habitos .today-board{margin-top:16px}
+#pantalla-habitos .task-section+.task-section{margin-top:20px}
+#pantalla-habitos .task-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#pantalla-habitos .task-section-heading h3{margin:0;font-size:1.05rem}
+#pantalla-habitos .task-count{padding:2px 10px;border-radius:var(--g-r-pill);background:var(--g-accent-soft);color:var(--g-accent-strong);font-size:.78rem;font-weight:700}
+#pantalla-habitos .task-list{display:grid;gap:8px}
+#pantalla-habitos .task-item,#pantalla-habitos .activity-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--g-r-md);background:var(--g-surface-2);transition:transform .3s var(--g-ease)}
+#pantalla-habitos .task-item.is-done{opacity:.6}
+#pantalla-habitos .task-item.is-done .task-title{text-decoration:line-through}
+#pantalla-habitos .task-check{width:30px;height:30px;flex:none;border:2px solid var(--g-accent);border-radius:10px;background:transparent;color:var(--g-on-accent);font-weight:800;cursor:pointer;transition:transform .25s var(--g-ease),background .2s}
+#pantalla-habitos .task-check:active{transform:scale(.85)}
+#pantalla-habitos .task-item.is-done .task-check{background:var(--g-accent)}
+#pantalla-habitos .task-copy{min-width:0;flex:1}
+#pantalla-habitos .task-title,#pantalla-habitos .activity-title{display:block;font-weight:700;overflow-wrap:anywhere}
+#pantalla-habitos .task-note,#pantalla-habitos .activity-note{display:block;margin-top:2px;color:var(--g-muted);font-size:.78rem;overflow-wrap:anywhere}
+#pantalla-habitos .task-progress{flex:none;padding:4px 10px;border-radius:var(--g-r-pill);background:var(--g-surface);color:var(--g-muted);font-size:.78rem;font-weight:700}
+#pantalla-habitos .task-empty{margin:10px 0 0;color:var(--g-muted);font-size:.84rem}
+#pantalla-habitos .task-guidance{margin:18px 0 0;color:var(--g-muted);font-size:.76rem;line-height:1.5}
+#pantalla-habitos .empty-state{margin:14px 0;padding:34px 20px;border:2px dashed var(--g-accent);border-radius:var(--g-r-lg);background:var(--g-accent-soft);text-align:center}
+#pantalla-habitos .empty-icon{display:block;color:var(--g-accent-strong);font-size:2.6rem}
+#pantalla-habitos .empty-state h3{margin:8px 0;font-size:1.3rem}
+#pantalla-habitos .empty-state p{margin:0 auto 18px;max-width:36ch;color:var(--g-muted);font-size:.86rem}
+#pantalla-habitos .activity-management{margin-top:12px;border-radius:var(--g-r-md);background:var(--g-surface);box-shadow:var(--g-shadow)}
+#pantalla-habitos .management-card{display:flex;padding:16px;align-items:center;gap:12px;list-style:none;cursor:pointer}
+#pantalla-habitos .management-card::-webkit-details-marker{display:none}
+#pantalla-habitos .management-icon{color:var(--g-accent-strong);font-size:1.2rem}
+#pantalla-habitos .management-copy{display:grid;flex:1}
+#pantalla-habitos .management-title{font-weight:700}
+#pantalla-habitos .management-description{margin-top:2px;color:var(--g-muted);font-size:.78rem}
+#pantalla-habitos .management-count{display:grid;min-width:28px;height:28px;place-items:center;border-radius:50%;background:var(--g-accent-soft);color:var(--g-accent-strong);font-size:.78rem;font-weight:700}
+#pantalla-habitos .management-chevron{transition:transform .3s var(--g-ease)}
+#pantalla-habitos .activity-management[open] .management-chevron{transform:rotate(180deg)}
+#pantalla-habitos .activity-list,#pantalla-habitos .management-empty{padding:0 14px 14px}
+#pantalla-habitos .activity-item{margin-top:8px}
+#pantalla-habitos .activity-actions{display:flex;gap:6px}
+#pantalla-habitos .activity-action{width:38px;height:38px;border:0;border-radius:12px;background:var(--g-surface);color:var(--g-text);cursor:pointer}
+#pantalla-habitos .activity-action.delete{color:var(--g-neg)}
+#pantalla-habitos .app-footer{display:flex;flex-direction:column;gap:4px;margin-top:26px;padding:12px 0;color:var(--g-muted);font-size:.72rem}
+
+#pantalla-habitos .activity-dialog{width:min(94vw,540px);max-height:92vh;margin:auto auto 8px;z-index:10000}
+#pantalla-habitos .dialog-content{padding:22px}
+#pantalla-habitos .dialog-heading{margin-bottom:18px}
+#pantalla-habitos .dialog-heading .eyebrow{color:var(--g-accent-strong)}
+#pantalla-habitos .dialog-heading h2{margin:0;font-size:1.5rem}
+#pantalla-habitos .close-button{width:40px;height:40px;border:0;border-radius:50%;background:var(--g-surface-2);color:var(--g-text);font-size:1.4rem;cursor:pointer}
+#pantalla-habitos .form-label{display:block;margin-bottom:7px;font-size:.84rem;font-weight:700}
+#pantalla-habitos .optional-label,#pantalla-habitos .form-hint{color:var(--g-muted);font-weight:400}
+#pantalla-habitos .form-hint{margin:7px 0 0;font-size:.74rem;line-height:1.45}
+#pantalla-habitos fieldset{margin-inline:0;padding:0;border:0}
+#pantalla-habitos .frequency-amount{width:100px}
+#pantalla-habitos .frequency-unit{flex:1}
+#pantalla-habitos .target-input{max-width:180px}
+#pantalla-habitos .alert{padding:12px;border-radius:var(--g-r-sm);font-size:.84rem}
+#pantalla-habitos .alert-danger{background:rgba(229,83,75,.14);color:var(--g-neg)}
+#pantalla-habitos .status-message{margin:12px 0;padding:12px 16px;border-radius:var(--g-r-pill);background:var(--g-ink);color:var(--g-on-ink);font-size:.84rem}
+
+@media (min-width:768px){
+  :root{--g-page-pad:24px}
+  .summary-header,.filter-toolbar,.list-controls,.filter-status,.results-container,.map-wrapper,.ion-padding-horizontal{max-width:var(--g-content-max);margin-inline:auto}
+  #pantalla-habitos .dashboard-grid{grid-template-columns:repeat(3,1fr)}
+  #pantalla-habitos .dashboard-card:first-child{grid-column:1/-1}
+}
+@media (max-width:480px){
+  #pantalla-habitos .time-form{width:100%;flex-wrap:wrap;margin-left:0}
+  #pantalla-habitos .time-setting{flex:1}#pantalla-habitos .time-input{width:100%}
+  #pantalla-habitos .save-time-button{width:100%}
+  #pantalla-habitos .welcome-illustration{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== HOME GALERÍA ===== */
+.home-overlay{justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom))}
+.home-top{padding:0 24px}
+.home-logo{display:block;margin-bottom:22px}
+.home-title{font-size:clamp(2.2rem,11vw,3.2rem)}
+.home-subtitle{margin:12px 0 0}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:8px 11vw 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.gcard[hidden]{display:none!important}
+.gcard{position:relative;display:flex;flex:0 0 min(78vw,300px);min-height:min(46vh,360px);flex-direction:column;padding:22px;scroll-snap-align:center;border-radius:var(--g-r-lg);
+  color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px);
+  transform:scale(.92);opacity:.72;transition:transform .5s var(--g-ease),opacity .4s}
+.gcard.is-active{transform:none;opacity:1}
+.gcard-main{background:var(--g-accent);color:#04312f;border-color:transparent;box-shadow:0 26px 50px -18px rgba(0,199,190,.75)}
+.gcard-chip{align-self:flex-start;padding:5px 12px;border-radius:var(--g-r-pill);background:rgba(255,255,255,.16);font-size:.74rem;font-weight:700}
+.gcard-main .gcard-chip{background:rgba(4,49,47,.14)}
+.gcard-icon{margin:auto 0 14px;font-size:54px;color:var(--g-accent)}
+.gcard-main .gcard-icon{color:#04312f}
+.gcard h2{margin:0;color:inherit;font-size:1.65rem;line-height:1.05}
+.gcard p{margin:8px 0 0;max-width:24ch;font-size:.88rem;line-height:1.45;opacity:.8}
+.gcard-go{display:grid;align-self:flex-end;width:48px;height:48px;margin-top:16px;place-items:center;border-radius:50%;background:#fff;color:#0b1a2b;font-size:1.3rem}
+.gcard-main .gcard-go{background:#0b1a2b;color:#fff}
+.gallery-dots{display:flex;justify-content:center;gap:6px}
+.gallery-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .4s var(--g-ease),background .3s}
+.gallery-dots i.on{width:22px;background:var(--g-accent)}
+@media (min-width:768px){.gallery{padding-inline:calc(50vw - 150px)}}
+</style>
+</head>
+
+<body class="goalify-starting">
+<div id="goalify-splash" class="goalify-splash" aria-hidden="true">
+  <div class="goalify-splash-content">
+    <img src="img/logo.png" alt="">
+    <span>Goalify</span>
+  </div>
+</div>
+<ion-app>
+  <ion-router id="ruteo">
+    <ion-route url="/" component="page-home"></ion-route>
+    <ion-route url="/registro" component="page-registro"></ion-route>
+    <ion-route url="/login" component="page-login"></ion-route>
+    <ion-route url="/habitos" component="page-habitos"></ion-route>
+    <ion-route url="/ver-evaluaciones" component="page-listar-evaluaciones"></ion-route>
+    <ion-route url="/agregar-evaluacion" component="page-agregar-evaluacion"></ion-route>
+    <ion-route url="/filtro-evaluaciones" component="page-filtro-evaluaciones"></ion-route>
+    <ion-route url="/mapa" component="page-mapa"></ion-route>
+  </ion-router>
+
+  <ion-nav id="main-content" animated="true" root="page-home" swipe-gesture="true"></ion-nav>
+
+  <ion-tab-bar id="g-tabbar" class="g-tabbar" hidden>
+    <ion-tab-button tab="habitos" data-route="/habitos"><ion-icon name="checkbox-outline"></ion-icon><ion-label>Hábitos</ion-label></ion-tab-button>
+    <ion-tab-button tab="progreso" data-route="/ver-evaluaciones"><ion-icon name="stats-chart-outline"></ion-icon><ion-label>Progreso</ion-label></ion-tab-button>
+    <ion-tab-button tab="nueva" data-route="/agregar-evaluacion"><ion-icon name="add-circle-outline"></ion-icon><ion-label>Meta</ion-label></ion-tab-button>
+    <ion-tab-button tab="mapa" data-route="/mapa"><ion-icon name="earth-outline"></ion-icon><ion-label>Comunidad</ion-label></ion-tab-button>
+  </ion-tab-bar>
+
+  <ion-menu side="start" menu-id="first" content-id="main-content" id="menu">
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <div class="menu-brand">
+          <img src="img/logo.png" alt="Goalify">
+          <div class="menu-brand-copy"><strong id="menu-user-name">Hola!</strong><span>Construye tu progreso</span></div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list id="menu-opciones"></ion-list>
+      <ion-item button id="btnLogOutMenu" style="display:none" onclick="ConfirmarLogOut()">
+        <ion-icon slot="start" name="log-out"></ion-icon><ion-label>Salir</ion-label>
+      </ion-item>
+    </ion-content>
+  </ion-menu>
+
+  <!-- HOME -->
+  <page-home class="ion-page" id="pantalla-home">
+    <ion-content scroll-y="false" class="home-main">
+      <div class="home-overlay">
+        <header class="home-top">
           <img src="img/logo.png" class="home-logo" alt="Goalify Logo" />
+          <h1 class="home-title">Tu próxima meta está a <span>un toque.</span></h1>
+          <p class="home-subtitle" id="home-sub">Desliza y elige por dónde empezar.</p>
+        </header>
+        <nav class="gallery" id="home-gallery" aria-label="Qué quieres hacer">
+          <ion-router-link href="/registro" class="gcard gcard-main" data-auth="out">
+            <span class="gcard-chip">Nuevo aquí</span>
+            <ion-icon name="rocket-outline" class="gcard-icon"></ion-icon>
+            <h2>Crear cuenta</h2>
+            <p>Registra tus metas y mide tu constancia desde el primer día.</p>
+            <span class="gcard-go"><ion-icon name="arrow-forward"></ion-icon></span>
+          </ion-router-link>
+          <ion-router-link href="/login" class="gcard" data-auth="out">
+            <span class="gcard-chip">De vuelta</span>
+            <ion-icon name="log-in-outline" class="gcard-icon"></ion-icon>
+            <h2>Ya tengo cuenta</h2>
+            <p>Entra y retoma tu progreso donde lo dejaste.</p>
+            <span class="gcard-go"><ion-icon name="arrow-forward"></ion-icon></span>
+          </ion-router-link>
+          <ion-router-link href="/habitos" class="gcard" data-auth="in">
+            <span class="gcard-chip">Rutina</span>
+            <ion-icon name="checkbox-outline" class="gcard-icon"></ion-icon>
+            <h2>Mis hábitos</h2>
+            <p>Recordatorios y repeticiones diarias, semanales o mensuales.</p>
+            <span class="gcard-go"><ion-icon name="arrow-forward"></ion-icon></span>
+          </ion-router-link>
+          <ion-router-link href="/ver-evaluaciones" class="gcard" data-auth="in">
+            <span class="gcard-chip">Evolución</span>
+            <ion-icon name="stats-chart-outline" class="gcard-icon"></ion-icon>
+            <h2>Mi progreso</h2>
+            <p>Historial, promedio y filtros por fecha de tus evaluaciones.</p>
+            <span class="gcard-go"><ion-icon name="arrow-forward"></ion-icon></span>
+          </ion-router-link>
+        </nav>
+        <div class="gallery-dots" id="gallery-dots" aria-hidden="true"></div>
+      </div>
+    </ion-content>
+  </page-home>
+
+  <!-- REGISTRO -->
+  <page-registro class="ion-page" id="pantalla-registro" style="display:none">
+    <ion-header class="ion-no-border"><ion-toolbar>
+      <ion-buttons slot="start"><ion-back-button default-href="/"></ion-back-button></ion-buttons>
+      <ion-title>Nueva cuenta</ion-title>
+    </ion-toolbar></ion-header>
+    <ion-content class="ion-padding">
+      <div class="login-container">
+        <div class="login-header">
+          <img src="img/logo.png" class="auth-logo" alt="Goalify">
+          <h1 class="stagger" style="--i:0">Únete a Goalify</h1>
+          <p class="stagger" style="--i:1">Estás a un paso de empezar a trackear tus metas físicas.</p>
         </div>
-
-        <ion-text color="light">
-          <h1 class="home-title">Goalify</h1>
-          <p class="home-subtitle">Tu progreso no es casualidad, es constancia. Empieza a medir tus objetivos hoy.</p>
-        </ion-text>
-
-        <div class="home-buttons">
-          <ion-button expand="block" shape="round" color="light" class="btn-primary" href="/registro">
-            Crear cuenta
-          </ion-button>
-          <ion-button expand="block" shape="round" fill="outline" color="light" class="btn-secondary" href="/login">
-            Ya tengo cuenta
-          </ion-button>
-        </div>
-
-      </div>
-    </div>
-
-  </ion-content>
-</page-home>
-
-        <style>
-          .centrada {
-            display: block;
-            margin: 10% auto 0 auto;
-            max-width: 80%;
-          }
-        </style>
-      </page-home>
-
-      <page-registro class="ion-page" id="pantalla-registro" style="display: none">
-  <ion-header class="ion-no-border">
-    <ion-toolbar>
-      <ion-buttons slot="start">
-        <ion-back-button default-href="/"></ion-back-button>
-      </ion-buttons>
-      <ion-title>Nueva Cuenta</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <ion-content class="ion-padding">
-    <div class="login-container">
-      <div class="login-header">
-        <ion-icon name="rocket-outline" class="login-avatar"></ion-icon>
-        <h1>Únete a Goalify</h1>
-        <p>Estás a un paso de empezar a trackear tus metas físicas.</p>
-      </div>
-
-      <ion-list lines="none" class="login-list">
-        <ion-item class="custom-input">
-          <ion-icon name="person-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Nombre de usuario</ion-label>
-          <ion-input type="text" id="txtRegistroNombre" placeholder="Ej: JuanPerez23"></ion-input>
-        </ion-item>
-
-        <ion-item class="custom-input">
-          <ion-icon name="key-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Contraseña</ion-label>
-          <ion-input type="password" id="txtRegistroPassword" placeholder="Crea una clave segura"></ion-input>
-        </ion-item>
-
-        <ion-item class="custom-input select-item">
-          <ion-icon name="earth-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Tu País</ion-label>
-          <ion-select id="slcRegistroPais" placeholder="Selecciona donde vives" toggle-icon="chevron-down-outline" interface="action-sheet">
-            </ion-select>
-        </ion-item>
-
-        <div class="login-actions">
-          <ion-button expand="block" id="btnRegistrarse" class="btn-login" shape="round">
-            Crear mi cuenta
-          </ion-button>
-          
-          <p class="login-footer">
-            ¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
-          </p>
-        </div>
-      </ion-list>
-    </div>
-  </ion-content>
-</page-registro>
-
-      <page-login class="ion-page" id="pantalla-login" style="display: none">
-  <ion-header class="ion-no-border">
-    <ion-toolbar>
-      <ion-buttons slot="start">
-        <ion-back-button default-href="/"></ion-back-button>
-      </ion-buttons>
-      <ion-title>Ingreso</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <ion-content class="ion-padding">
-    <div class="login-container">
-      <div class="login-header">
-        <ion-icon name="person-circle-outline" class="login-avatar"></ion-icon>
-        <h1>¡Hola de nuevo!</h1>
-        <p>Ingresa tus credenciales para continuar midiendo tus metas.</p>
-      </div>
-
-      <ion-list lines="none" class="login-list">
-        <ion-item class="custom-input">
-          <ion-icon name="mail-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Nombre de usuario</ion-label>
-          <ion-input type="text" id="txtLoginNombre" placeholder="Tu usuario..."></ion-input>
-        </ion-item>
-
-        <ion-item class="custom-input">
-          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Contraseña</ion-label>
-          <ion-input type="password" id="txtLoginPassword" placeholder="••••••••"></ion-input>
-        </ion-item>
-
-        <div class="login-actions">
-          <ion-button expand="block" id="btnLogin" class="btn-login" shape="round">
-            Entrar a mi cuenta
-          </ion-button>
-          
-          <p class="login-footer">
-            ¿No tienes cuenta? <a href="/registro">Regístrate aquí</a>
-          </p>
-        </div>
-      </ion-list>
-    </div>
-  </ion-content>
-</page-login>
-
-      <page-listar-evaluaciones class="ion-page" id="pantalla-listar-evaluaciones" style="display: none">
-  <ion-header class="ion-no-border">
-    <ion-toolbar color="primary">
-      <ion-buttons slot="start">
-        <ion-menu-button></ion-menu-button>
-      </ion-buttons>
-      <ion-title>Mi Progreso</ion-title>
-    </ion-toolbar>
-    
-    <div class="summary-header">
-      <div class="summary-card">
-        <span class="summary-label">PROMEDIO GLOBAL</span>
-        <span class="summary-value" id="puntajeGlobalListar">--</span>
-      </div>
-      <div class="summary-divider"></div>
-      <div class="summary-card">
-        <span class="summary-label">LOGRO DE HOY</span>
-        <span class="summary-value" id="puntajeDiarioListar">--</span>
-      </div>
-    </div>
-  </ion-header>
-
-  <ion-content class="ion-padding bg-light">
-    <div class="list-controls">
-      <h2 class="list-title">Historial</h2>
-      <ion-button fill="clear" size="small" href="/filtro-evaluaciones">
-        <ion-icon slot="icon-only" name="options-outline"></ion-icon>
-      </ion-button>
-    </div>
-
-    <div id="lista-evaluaciones">
-      </div>
-
-    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-      <ion-fab-button href="/agregar-evaluacion">
-        <ion-icon name="add"></ion-icon>
-      </ion-fab-button>
-    </ion-fab>
-  </ion-content>
-</page-listar-evaluaciones>
-
-     <page-filtro-evaluaciones class="ion-page" id="pantalla-filtro-evaluaciones" style="display: none">
-  <ion-header class="ion-no-border">
-    <ion-toolbar color="primary">
-      <ion-buttons slot="start">
-        <ion-menu-button></ion-menu-button>
-      </ion-buttons>
-      <ion-title>Análisis de Tiempo</ion-title>
-    </ion-toolbar>
-
-    <div class="filter-toolbar">
-      <ion-segment id="slcRangoFechas" value="todo" mode="ios">
-        <ion-segment-button value="semana">
-          <ion-label>7 días</ion-label>
-        </ion-segment-button>
-        <ion-segment-button value="mes">
-          <ion-label>Mes</ion-label>
-        </ion-segment-button>
-        <ion-segment-button value="todo">
-          <ion-label>Todo</ion-label>
-        </ion-segment-button>
-      </ion-segment>
-    </div>
-  </ion-header>
-
-  <ion-content class="ion-padding bg-light">
-    <div class="filter-status">
-      <p id="txtResumenFiltro">Mostrando todas tus evaluaciones</p>
-      <ion-button fill="solid" size="small" id="btnAplicarFiltro" shape="round">
-        <ion-icon slot="start" name="refresh-outline"></ion-icon>
-        Actualizar
-      </ion-button>
-    </div>
-
-    <div id="lista-evaluaciones-filtradas" class="results-container">
-      </div>
-
-    <div style="padding-bottom: 50px"></div>
-  </ion-content>
-</page-filtro-evaluaciones>
-
-     <page-agregar-evaluacion class="ion-page" id="pantalla-alta-evaluacion" style="display: none">
-  <ion-header class="ion-no-border">
-    <ion-toolbar color="primary">
-      <ion-buttons slot="start">
-        <ion-menu-button></ion-menu-button>
-      </ion-buttons>
-      <ion-title>Nueva Meta</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <ion-content class="ion-padding bg-light">
-    <div class="form-container">
-      <div class="form-header">
-        <ion-icon name="add-circle-outline" color="primary" class="form-icon"></ion-icon>
-        <h2>Registra tu logro</h2>
-        <p>Selecciona un objetivo y califica tu desempeño.</p>
-      </div>
-
-      <ion-list lines="none" class="login-list">
-        
-        <ion-item class="custom-input select-item">
-          <ion-icon name="target-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Objetivo</ion-label>
-          <ion-select id="slcObjetivos" placeholder="¿Qué actividad realizaste?" interface="action-sheet">
-            </ion-select>
-        </ion-item>
-
-        <ion-item class="custom-input">
-          <ion-icon name="star-outline" slot="start"></ion-icon>
-          <ion-label position="stacked">Calificación (-5 a 5)</ion-label>
-          <ion-input type="number" id="nmbCalificacion" placeholder="0" min="-5" max="5"></ion-input>
-        </ion-item>
-
-        <div class="date-container">
-          <ion-item class="custom-input">
-            <ion-icon name="calendar-outline" slot="start"></ion-icon>
-            <ion-label>Fecha del registro</ion-label>
-            <ion-datetime-button datetime="datetimeFechaEvaluacion"></ion-datetime-button>
+        <ion-list lines="none" class="login-list">
+          <ion-item class="custom-input stagger" style="--i:2">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Nombre de usuario</ion-label>
+            <ion-input type="text" id="txtRegistroNombre" placeholder="Ej: JuanPerez23"></ion-input>
           </ion-item>
-          
-          <ion-modal id="modal-fecha" [keepContentsMounted]="true">
-            <ng-template>
-              <ion-datetime id="datetimeFechaEvaluacion" presentation="date" locale="es-ES"></ion-datetime>
-            </ng-template>
-          </ion-modal>
-        </div>
-
-        <div class="login-actions">
-          <ion-button expand="block" id="btnAgregarEvaluacion" class="btn-login" shape="round">
-            <ion-icon slot="start" name="save-outline"></ion-icon>
-            Guardar Evaluación
-          </ion-button>
-        </div>
-      </ion-list>
-    </div>
-  </ion-content>
-</page-agregar-evaluacion>
-<page-mapa class="ion-page" id="pantalla-mapa" style="display: none">
-  <ion-header class="ion-no-border">
-    <ion-toolbar color="primary">
-      <ion-buttons slot="start">
-        <ion-menu-button></ion-menu-button>
-      </ion-buttons>
-      <ion-title>Comunidad Global</ion-title>
-    </ion-toolbar>
-
-    <div class="summary-header">
-      <div class="summary-card">
-        <span class="summary-label">MI SCORE GLOBAL</span>
-        <span class="summary-value" id="puntajeGlobalMapa">--</span>
-      </div>
-      <div class="summary-divider"></div>
-      <div class="summary-card">
-        <span class="summary-label">RANGO DIARIO</span>
-        <span class="summary-value" id="puntajeDiarioMapa">--</span>
-      </div>
-    </div>
-  </ion-header>
-
-  <ion-content class="bg-light" scroll-y="false">
-    <div class="map-wrapper">
-      <div class="map-info-overlay">
-        <ion-badge color="dark" mode="ios">
-          <ion-icon name="people-outline" style="margin-right: 5px;"></ion-icon> 
-          Usuarios por país
-        </ion-badge>
-      </div>
-      
-      <div id="map"></div>
-
-      <div id="country-details-sheet" class="map-bottom-sheet">
-        <div class="sheet-handle"></div>
-        <div class="sheet-content">
-          <div class="sheet-header">
-            <h3 id="sheet-country-name">Selecciona un país</h3>
-            <ion-badge color="primary" id="sheet-user-count">0 Usuarios</ion-badge>
+          <ion-item class="custom-input stagger" style="--i:3">
+            <ion-icon name="key-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-input type="password" id="txtRegistroPassword" placeholder="Crea una clave segura"></ion-input>
+          </ion-item>
+          <ion-item class="custom-input select-item stagger" style="--i:4">
+            <ion-icon name="earth-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Tu país</ion-label>
+            <ion-select id="slcRegistroPais" placeholder="Selecciona dónde vives" toggle-icon="chevron-down-outline" interface="action-sheet"></ion-select>
+          </ion-item>
+          <div class="login-actions stagger" style="--i:5">
+            <ion-button expand="block" id="btnRegistrarse" class="btn-login" shape="round">Crear mi cuenta</ion-button>
+            <p class="login-footer">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
           </div>
-          <p id="sheet-message">Toca un marcador en el mapa para ver los detalles de la comunidad en esa región.</p>
-          <ion-button fill="clear" size="small" onclick="cerrarPanelMapa()" id="btnCerrarSheet">
-            Cerrar
-          </ion-button>
+        </ion-list>
+      </div>
+    </ion-content>
+  </page-registro>
+
+  <!-- LOGIN -->
+  <page-login class="ion-page" id="pantalla-login" style="display:none">
+    <ion-header class="ion-no-border"><ion-toolbar>
+      <ion-buttons slot="start"><ion-back-button default-href="/"></ion-back-button></ion-buttons>
+      <ion-title>Ingreso</ion-title>
+    </ion-toolbar></ion-header>
+    <ion-content class="ion-padding">
+      <div class="login-container">
+        <div class="login-header">
+          <img src="img/logo.png" class="auth-logo" alt="Goalify">
+          <h1 class="stagger" style="--i:0">Tu progreso no es casualidad, es constancia.</h1>
+          <p class="stagger" style="--i:1">Ingresa tus credenciales para continuar.</p>
+        </div>
+        <ion-list lines="none" class="login-list">
+          <ion-item class="custom-input stagger" style="--i:2">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Nombre de usuario</ion-label>
+            <ion-input type="text" id="txtLoginNombre" placeholder="Tu usuario..."></ion-input>
+          </ion-item>
+          <ion-item class="custom-input stagger" style="--i:3">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-input type="password" id="txtLoginPassword" placeholder="••••••••"></ion-input>
+          </ion-item>
+          <div class="login-actions stagger" style="--i:4">
+            <ion-button expand="block" id="btnLogin" class="btn-login" shape="round">Entrar a mi cuenta</ion-button>
+            <p class="login-footer">¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+          </div>
+        </ion-list>
+      </div>
+    </ion-content>
+  </page-login>
+
+  <!-- PROGRESO -->
+  <page-listar-evaluaciones class="ion-page" id="pantalla-listar-evaluaciones" style="display:none">
+    <ion-header class="ion-no-border">
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+        <ion-title>Mi progreso</ion-title>
+      </ion-toolbar>
+      <div class="summary-header">
+        <div class="summary-card"><span class="summary-label">Promedio global</span><span class="summary-value" id="puntajeGlobalListar">--</span></div>
+        <div class="summary-card"><span class="summary-label">Logro de hoy</span><span class="summary-value" id="puntajeDiarioListar">--</span></div>
+      </div>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <div class="list-controls">
+        <h2 class="list-title">Historial</h2>
+        <ion-button fill="clear" size="small" href="/filtro-evaluaciones"><ion-icon slot="icon-only" name="options-outline"></ion-icon></ion-button>
+      </div>
+      <div id="lista-evaluaciones"></div>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+        <ion-fab-button href="/agregar-evaluacion"><ion-icon name="add"></ion-icon></ion-fab-button>
+      </ion-fab>
+    </ion-content>
+  </page-listar-evaluaciones>
+
+  <!-- FILTRO -->
+  <page-filtro-evaluaciones class="ion-page" id="pantalla-filtro-evaluaciones" style="display:none">
+    <ion-header class="ion-no-border">
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+        <ion-title>Análisis de tiempo</ion-title>
+      </ion-toolbar>
+      <div class="filter-toolbar">
+        <ion-segment id="slcRangoFechas" value="todo" mode="ios">
+          <ion-segment-button value="semana"><ion-label>7 días</ion-label></ion-segment-button>
+          <ion-segment-button value="mes"><ion-label>Mes</ion-label></ion-segment-button>
+          <ion-segment-button value="todo"><ion-label>Todo</ion-label></ion-segment-button>
+        </ion-segment>
+      </div>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <div class="filter-status">
+        <p id="txtResumenFiltro">Mostrando todas tus evaluaciones</p>
+        <ion-button fill="solid" size="small" id="btnAplicarFiltro" shape="round"><ion-icon slot="start" name="refresh-outline"></ion-icon>Actualizar</ion-button>
+      </div>
+      <div id="lista-evaluaciones-filtradas" class="results-container"></div>
+      <div class="filter-spacer"></div>
+    </ion-content>
+  </page-filtro-evaluaciones>
+
+  <!-- NUEVA META -->
+  <page-agregar-evaluacion class="ion-page" id="pantalla-alta-evaluacion" style="display:none">
+    <ion-header class="ion-no-border">
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+        <ion-title>Nueva meta</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <div class="form-container">
+        <div class="form-header">
+          <ion-icon name="add-circle-outline" class="form-icon"></ion-icon>
+          <h2>Registra tu logro</h2>
+          <p>Elige un objetivo y califica tu desempeño.</p>
+        </div>
+        <ion-list lines="none" class="login-list">
+          <ion-item class="custom-input select-item">
+            <ion-icon name="flag-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Objetivo</ion-label>
+            <ion-select id="slcObjetivos" placeholder="¿Qué actividad realizaste?" interface="action-sheet"></ion-select>
+          </ion-item>
+          <ion-item class="custom-input">
+            <ion-icon name="star-outline" slot="start"></ion-icon>
+            <ion-label position="stacked">Calificación (-5 a 5)</ion-label>
+            <ion-input type="number" id="nmbCalificacion" placeholder="0" min="-5" max="5"></ion-input>
+          </ion-item>
+          <div class="date-container">
+            <ion-item class="custom-input">
+              <ion-icon name="calendar-outline" slot="start"></ion-icon>
+              <ion-label>Fecha del registro</ion-label>
+              <ion-datetime-button datetime="datetimeFechaEvaluacion"></ion-datetime-button>
+            </ion-item>
+            <ion-modal id="modal-fecha" keep-contents-mounted="true">
+              <ion-datetime id="datetimeFechaEvaluacion" presentation="date" locale="es-ES"></ion-datetime>
+            </ion-modal>
+          </div>
+          <div class="login-actions">
+            <ion-button expand="block" id="btnAgregarEvaluacion" class="btn-login" shape="round"><ion-icon slot="start" name="save-outline"></ion-icon>Guardar evaluación</ion-button>
+          </div>
+        </ion-list>
+      </div>
+    </ion-content>
+  </page-agregar-evaluacion>
+
+  <!-- MAPA -->
+  <page-mapa class="ion-page" id="pantalla-mapa" style="display:none">
+    <ion-header class="ion-no-border">
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+        <ion-title>Comunidad global</ion-title>
+      </ion-toolbar>
+      <div class="summary-header">
+        <div class="summary-card"><span class="summary-label">Mi score global</span><span class="summary-value" id="puntajeGlobalMapa">--</span></div>
+        <div class="summary-card"><span class="summary-label">Rango diario</span><span class="summary-value" id="puntajeDiarioMapa">--</span></div>
+      </div>
+    </ion-header>
+    <ion-content scroll-y="false">
+      <div class="map-wrapper">
+        <div class="map-info-overlay">
+          <ion-badge mode="ios"><ion-icon name="people-outline" class="map-badge-icon"></ion-icon>Usuarios por país</ion-badge>
+        </div>
+        <div id="map"></div>
+        <div id="country-details-sheet" class="map-bottom-sheet">
+          <div class="sheet-handle"></div>
+          <div class="sheet-content">
+            <div class="sheet-header">
+              <h3 id="sheet-country-name">Selecciona un país</h3>
+              <ion-badge color="primary" id="sheet-user-count">0 Usuarios</ion-badge>
+            </div>
+            <p id="sheet-message">Toca un marcador en el mapa para ver la comunidad de esa región.</p>
+            <ion-button fill="clear" size="small" onclick="cerrarPanelMapa()" id="btnCerrarSheet">Cerrar</ion-button>
+          </div>
         </div>
       </div>
-    </div>
+      <div class="ion-padding-horizontal">
+        <p class="map-tip"><ion-icon name="information-circle-outline"></ion-icon>Explora el mapa para ver el alcance de Goalify.</p>
+      </div>
+    </ion-content>
+  </page-mapa>
 
-    <div class="ion-padding-horizontal">
-      <p class="map-tip">
-        <ion-icon name="information-circle-outline"></ion-icon>
-        Explora el mapa para ver el alcance de Goalify.
-      </p>
-    </div>
-  </ion-content>
-</page-mapa>
-      <ion-alert-controller></ion-alert-controller>
-      <ion-loading-controller></ion-loading-controller>
-      <ion-toast-controller></ion-toast-controller>
-      <ion-action-sheet-controller></ion-action-sheet-controller>
-      <ion-popover-controller></ion-popover-controller>
-      <ion-modal-controller></ion-modal-controller>
-    </ion-app>
+  <!-- HÁBITOS -->
+  <page-habitos class="ion-page" id="pantalla-habitos" style="display:none">
+    <ion-header class="ion-no-border">
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+        <ion-title>Hábitos</ion-title>
+        <ion-buttons slot="end">
+          <ion-button id="add-activity"><ion-icon slot="start" name="add-circle-outline"></ion-icon>Nueva</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <main class="app-shell container">
+        <div id="habits-view">
+          <section class="welcome-card" aria-labelledby="welcome-title">
+            <div class="welcome-copy">
+              <p class="eyebrow">Un día a la vez</p>
+              <h1 id="welcome-title">Tus metas, en movimiento.</h1>
+              <p class="welcome-text">Construye constancia con objetivos que se adaptan a tu ritmo. Tus hábitos se guardan en este dispositivo.</p>
+            </div>
+            <div class="welcome-illustration goalify-illustration" aria-hidden="true">
+              <span class="welcome-orbit welcome-orbit-one"></span><span class="welcome-orbit welcome-orbit-two"></span>
+              <img src="img/logo.png" class="welcome-logo" alt="Logo de Goalify">
+            </div>
+          </section>
 
-    <script src="js/codigo.js"></script>
-  </body>
+          <section class="reminder-settings d-flex flex-wrap justify-content-between align-items-center gap-3" aria-label="Configuración de avisos">
+            <div class="d-flex align-items-center gap-3">
+              <span class="settings-icon" aria-hidden="true">◷</span>
+              <div>
+                <p class="settings-title">Hora de los recordatorios</p>
+                <p class="settings-description">Los objetivos múltiples tienen horarios propios; el aviso final recuerda lo pendiente.</p>
+              </div>
+            </div>
+            <form id="reminder-time-form" class="time-form d-flex align-items-center gap-2">
+              <label class="time-setting"><span>Aviso general</span><input id="reminder-time" class="form-control time-input" type="time" value="09:00" required></label>
+              <label class="time-setting"><span>Fin del día</span><input id="end-of-day-time" class="form-control time-input" type="time" value="00:00" required></label>
+              <button class="btn btn-outline-secondary save-time-button" type="submit">Guardar</button>
+              <button id="test-notification" class="btn btn-outline-secondary" type="button">Probar aviso</button>
+            </form>
+            <div id="exact-alarm-notice" class="exact-alarm-notice d-none">
+              <p>Para que los avisos suenen a la hora elegida, habilita las alarmas exactas en Android.</p>
+              <button id="enable-exact-alarms" class="btn btn-outline-secondary" type="button">Configurar alarmas exactas</button>
+            </div>
+          </section>
+
+          <section class="activity-section" aria-labelledby="activities-title">
+            <div class="section-heading d-flex justify-content-between align-items-end gap-3">
+              <div><p class="eyebrow">Tu día a día</p><h2 id="activities-title">Tu resumen</h2></div>
+              <p id="activity-count" class="activity-count"></p>
+            </div>
+            <div class="dashboard-grid" aria-label="Resumen de actividades por periodo">
+              <button class="dashboard-card" type="button" data-dashboard-view="today" aria-pressed="false">
+                <span class="dashboard-card-top"><span class="dashboard-card-icon" aria-hidden="true">☀</span><span class="dashboard-card-period">Hoy</span></span>
+                <strong class="dashboard-card-count" data-dashboard-count="today">0</strong>
+                <span class="dashboard-card-description">actividades pendientes</span>
+                <span class="dashboard-card-link">Ver actividades →</span>
+              </button>
+              <button class="dashboard-card dashboard-card-tomorrow" type="button" data-dashboard-view="tomorrow" aria-pressed="false">
+                <span class="dashboard-card-top"><span class="dashboard-card-icon" aria-hidden="true">↗</span><span class="dashboard-card-period">Mañana</span></span>
+                <strong class="dashboard-card-count" data-dashboard-count="tomorrow">0</strong>
+                <span class="dashboard-card-description">previstas</span>
+              </button>
+              <button class="dashboard-card dashboard-card-week" type="button" data-dashboard-view="week" aria-pressed="false">
+                <span class="dashboard-card-top"><span class="dashboard-card-icon" aria-hidden="true">▦</span><span class="dashboard-card-period">Semana</span></span>
+                <strong class="dashboard-card-count" data-dashboard-count="week">0</strong>
+                <span class="dashboard-card-description">previstas</span>
+              </button>
+              <button class="dashboard-card dashboard-card-month" type="button" data-dashboard-view="month" aria-pressed="false">
+                <span class="dashboard-card-top"><span class="dashboard-card-icon" aria-hidden="true">◷</span><span class="dashboard-card-period">Mes</span></span>
+                <strong class="dashboard-card-count" data-dashboard-count="month">0</strong>
+                <span class="dashboard-card-description">previstas</span>
+              </button>
+            </div>
+            <div id="app-error" class="alert alert-danger d-none" role="alert"></div>
+            <div id="status-message" class="status-message d-none" role="status" aria-live="polite"></div>
+            <section id="dashboard-detail" class="dashboard-detail d-none" aria-labelledby="dashboard-detail-title">
+              <div class="dashboard-detail-heading">
+                <div>
+                  <h3 id="dashboard-detail-title"></h3>
+                  <p id="dashboard-detail-description" class="dashboard-detail-description"></p>
+                </div>
+                <button id="dashboard-back" class="btn btn-outline-secondary" type="button">Volver</button>
+              </div>
+              <div id="today-board" class="today-board d-none">
+                <section class="task-section" aria-labelledby="todo-title">
+                  <div class="task-section-heading"><h3 id="todo-title">Hoy te toca</h3><span id="todo-count" class="task-count"></span></div>
+                  <div id="todo-list" class="task-list"></div>
+                  <p id="todo-empty" class="task-empty d-none">No tienes repeticiones pendientes para hoy.</p>
+                </section>
+                <section class="task-section done-section" aria-labelledby="done-title">
+                  <div class="task-section-heading"><h3 id="done-title">Ya hiciste hoy</h3><span id="done-count" class="task-count"></span></div>
+                  <div id="done-list" class="task-list"></div>
+                  <p id="done-empty" class="task-empty">Todavía no marcaste ninguna repetición.</p>
+                </section>
+                <p class="task-guidance">Cada casilla registra una repetición. Los objetivos semanales y mensuales se completan dentro de su periodo. Abrir o deslizar un aviso no marca una actividad como hecha.</p>
+              </div>
+              <div id="dashboard-preview" class="dashboard-preview d-none">
+                <div id="dashboard-preview-list" class="task-list"></div>
+                <p id="dashboard-preview-empty" class="task-empty d-none"></p>
+              </div>
+            </section>
+            <div id="empty-state" class="empty-state d-none">
+              <span class="empty-icon" aria-hidden="true">◎</span>
+              <h3>Un espacio para empezar</h3>
+              <p>Añade una actividad que quieras recordar. Puedes cambiar su frecuencia cuando quieras.</p>
+              <button id="empty-add-activity" class="btn btn-primary" type="button">Agregar mi primera actividad</button>
+            </div>
+            <details id="activity-management" class="activity-management">
+              <summary class="management-card">
+                <span class="management-icon" aria-hidden="true">☷</span>
+                <span class="management-copy">
+                  <span class="management-title">Administrar hábitos</span>
+                  <span class="management-description">Editar, organizar o eliminar tus actividades</span>
+                </span>
+                <span id="management-count" class="management-count">0</span>
+                <span class="management-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <p id="management-empty" class="management-empty d-none">Todavía no tienes hábitos para administrar.</p>
+              <div id="activity-list" class="activity-list"></div>
+            </details>
+          </section>
+
+          <footer class="app-footer"><span>Goalify · un día a la vez</span><span>Tus hábitos se guardan en este dispositivo.</span></footer>
+        </div>
+      </main>
+
+      <dialog id="activity-dialog" class="activity-dialog" aria-labelledby="dialog-title">
+        <form id="activity-form" class="dialog-content">
+          <div class="dialog-heading d-flex justify-content-between align-items-start gap-3">
+            <div><p class="eyebrow">A tu manera</p><h2 id="dialog-title">Nueva actividad</h2></div>
+            <button id="close-dialog" class="close-button" type="button" aria-label="Cerrar">×</button>
+          </div>
+          <input id="activity-id" type="hidden">
+          <div class="mb-3">
+            <label class="form-label" for="activity-title">¿Qué quieres recordar?</label>
+            <input id="activity-title" class="form-control" type="text" maxlength="80" placeholder="Ej. Regar las plantas" autocomplete="off" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="activity-note">Una nota <span class="optional-label">(opcional)</span></label>
+            <textarea id="activity-note" class="form-control" rows="2" maxlength="180" placeholder="Un detalle que te ayude a recordarlo"></textarea>
+          </div>
+          <fieldset class="frequency-fieldset mb-3">
+            <legend class="form-label">¿Cada cuánto se reinicia el objetivo?</legend>
+            <div class="frequency-row d-flex gap-2">
+              <label class="visually-hidden" for="frequency-amount">Cada cuántos periodos</label>
+              <input id="frequency-amount" class="form-control frequency-amount" type="number" min="1" step="1" value="1" required>
+              <label class="visually-hidden" for="frequency-unit">Unidad de tiempo</label>
+              <select id="frequency-unit" class="form-select frequency-unit">
+                <option value="once">Una sola vez</option><option value="day">día(s)</option><option value="week">semana(s)</option><option value="month">mes(es)</option>
+              </select>
+            </div>
+            <p class="form-hint">Elige “Una sola vez” para una actividad puntual en hoy o una fecha futura.</p>
+          </fieldset>
+          <div class="mb-3">
+            <label id="activity-target-label" class="form-label" for="activity-target">¿Cuántas veces por día quieres completarla?</label>
+            <input id="activity-target" class="form-control target-input" type="number" min="1" max="24" step="1" value="1" required>
+            <p id="target-hint" class="form-hint">Ejemplo: cada 1 día y 3 veces = 3 veces al día.</p>
+          </div>
+          <fieldset id="activity-reminder-times-fieldset" class="reminder-times-fieldset mb-3 d-none">
+            <legend class="form-label">¿A qué horas quieres los avisos?</legend>
+            <div id="activity-reminder-times" class="reminder-times-list"></div>
+            <p class="form-hint">Cada repetición tendrá su propio aviso. Marcarla en la app actualiza los pendientes.</p>
+          </fieldset>
+          <div class="mb-4">
+            <label class="form-label" for="activity-start">Primer recordatorio</label>
+            <input id="activity-start" class="form-control" type="date" max="2027-12-31" required>
+            <p class="form-hint">Los recordatorios están disponibles hasta el 31 de diciembre de 2027.</p>
+          </div>
+          <div class="dialog-actions d-flex justify-content-end gap-2">
+            <button id="cancel-dialog" class="btn btn-outline-secondary" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Guardar actividad</button>
+          </div>
+        </form>
+      </dialog>
+    </ion-content>
+  </page-habitos>
+
+  <ion-alert-controller></ion-alert-controller>
+  <ion-loading-controller></ion-loading-controller>
+  <ion-toast-controller></ion-toast-controller>
+  <ion-action-sheet-controller></ion-action-sheet-controller>
+  <ion-popover-controller></ion-popover-controller>
+  <ion-modal-controller></ion-modal-controller>
+</ion-app>
+
+<dialog id="goalify-confirm" class="goalify-confirm" aria-labelledby="goalify-confirm-title">
+  <div class="confirm-content">
+    <div id="goalify-confirm-icon" class="confirm-icon" aria-hidden="true">✓</div>
+    <h2 id="goalify-confirm-title">Confirmar acción</h2>
+    <p id="goalify-confirm-message"></p>
+    <div class="confirm-actions">
+      <button id="goalify-confirm-cancel" class="confirm-cancel" type="button">Cancelar</button>
+      <button id="goalify-confirm-submit" class="confirm-submit" type="button">Confirmar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="goalify-message" class="goalify-message" aria-labelledby="goalify-message-title">
+  <div class="message-content">
+    <div class="message-icon" aria-hidden="true">✓</div>
+    <h2 id="goalify-message-title">Listo</h2>
+    <p id="goalify-message-text"></p>
+    <button id="goalify-message-accept" class="message-accept" type="button">Aceptar</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const g=document.querySelector("#home-gallery"), dotsBox=document.querySelector("#gallery-dots"), sub=document.querySelector("#home-sub");
+  const logged=()=>Boolean(localStorage.getItem("token")&&localStorage.getItem("userId"));
+  let io;
+  function render(){
+    const inn=logged();
+    [...g.children].forEach(c=>c.hidden=(c.dataset.auth==="in")!==inn);
+    sub.textContent=inn?"Bienvenido de vuelta. ¿Qué hacemos hoy?":"Crea tu cuenta o ingresa para acceder a tus hábitos y tu progreso.";
+    const cards=[...g.children].filter(c=>!c.hidden);
+    dotsBox.innerHTML=cards.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
+    const dots=[...dotsBox.children];
+    cards.forEach((c,n)=>c.classList.toggle("is-active",n===0)); g.scrollLeft=0;
+    io?.disconnect();
+    io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const i=cards.indexOf(e.target);
+      cards.forEach((c,n)=>c.classList.toggle("is-active",n===i)); dots.forEach((d,n)=>d.classList.toggle("on",n===i)); }}),{root:g,threshold:.6});
+    cards.forEach(c=>io.observe(c));
+  }
+  render();
+  document.querySelector("#ruteo").addEventListener("ionRouteDidChange",e=>{ if(e.detail.to==="/"||e.detail.to==="") render(); });
+})();
+</script>
+<!-- ===================== SCRIPT 1: LÓGICA GOALIFY (SIN CAMBIOS) ===================== -->
+    <script>
+// --- CONSTANTES Y ESTADO ---
+const MENU = document.querySelector("#menu");
+const ROUTER = document.querySelector("#ruteo");
+const ION_ROUTER = document.querySelector("ion-router");
+const NAV = document.querySelector("ion-nav");
+const URL_BASE = "https://goalify.develotion.com/";
+
+function SesionGoalifyActiva() {
+    return Boolean(localStorage.getItem("token") && localStorage.getItem("userId"));
+}
+
+function LimpiarSesionGoalify() {
+    ["token", "userId", "goalify.username"].forEach((key) =>
+        localStorage.removeItem(key)
+    );
+}
+
+function ActualizarSesionHabitos(authenticated, requestPermission = false) {
+    window.dispatchEvent(new CustomEvent("goalifySessionChange", {
+        detail: { authenticated, requestPermission }
+    }));
+}
+
+// Pantallas
+const HOME = document.querySelector("#pantalla-home");
+const REGISTRO = document.querySelector("#pantalla-registro");
+const LOGIN = document.querySelector("#pantalla-login");
+const VER_EVALUACIONES = document.querySelector("#pantalla-listar-evaluaciones");
+const AGREGAR_EVALUACION = document.querySelector("#pantalla-alta-evaluacion");
+const FILTRO_EVALUACIONES = document.querySelector("#pantalla-filtro-evaluaciones");
+const MAPA = document.querySelector("#pantalla-mapa");
+const HABITOS = document.querySelector("#pantalla-habitos");
+
+let objetivosCargados = {};
+let mapaL = null;
+let loadingElement = null;
+
+function confirmAction({ title, message, confirmLabel = "Confirmar", danger = false }) {
+    const dialog = document.querySelector("#goalify-confirm");
+    const icon = document.querySelector("#goalify-confirm-icon");
+    const submit = document.querySelector("#goalify-confirm-submit");
+    const cancel = document.querySelector("#goalify-confirm-cancel");
+    const previousFocus = document.activeElement;
+
+    document.querySelector("#goalify-confirm-title").textContent = title;
+    document.querySelector("#goalify-confirm-message").textContent = message;
+    submit.textContent = confirmLabel;
+    submit.classList.toggle("danger", danger);
+    icon.classList.toggle("danger", danger);
+    icon.textContent = danger ? "!" : "✓";
+
+    return new Promise((resolve) => {
+        const finish = (confirmed) => {
+            submit.removeEventListener("click", onSubmit);
+            cancel.removeEventListener("click", onCancel);
+            dialog.removeEventListener("cancel", onCancelEvent);
+            dialog.close();
+            previousFocus?.focus();
+            resolve(confirmed);
+        };
+        const onSubmit = () => finish(true);
+        const onCancel = () => finish(false);
+        const onCancelEvent = (event) => {
+            event.preventDefault();
+            finish(false);
+        };
+
+        submit.addEventListener("click", onSubmit);
+        cancel.addEventListener("click", onCancel);
+        dialog.addEventListener("cancel", onCancelEvent);
+        dialog.showModal();
+        cancel.focus();
+    });
+}
+
+function showActionMessage(title, message) {
+    const dialog = document.querySelector("#goalify-message");
+    const accept = document.querySelector("#goalify-message-accept");
+    const previousFocus = document.activeElement;
+    document.querySelector("#goalify-message-title").textContent = title;
+    document.querySelector("#goalify-message-text").textContent = message;
+    if (dialog.open) {
+        accept.focus();
+        return;
+    }
+
+    const close = () => {
+        accept.removeEventListener("click", close);
+        dialog.removeEventListener("cancel", onCancel);
+        dialog.close();
+        previousFocus?.focus();
+    };
+    const onCancel = (event) => {
+        event.preventDefault();
+        close();
+    };
+
+    accept.addEventListener("click", close);
+    dialog.addEventListener("cancel", onCancel);
+    dialog.showModal();
+    accept.focus();
+}
+
+// --- INICIO ---
+Inicio();
+
+function Inicio() {
+    Eventos();
+    ArmarMenu();
+}
+
+function Eventos() {
+    ROUTER.addEventListener("ionRouteDidChange", Navegar);
+    document.querySelector("#btnRegistrarse").addEventListener("click", TomarDatosRegistro);
+    document.querySelector("#btnLogin").addEventListener("click", TomarDatosLogin);
+    document.querySelector("#btnAgregarEvaluacion").addEventListener("click", AgregarEvaluacion);
+    document.querySelector("#btnAplicarFiltro").addEventListener("click", FiltrarEvaluaciones);
+    document.querySelector("#btnLogOutMenu").addEventListener("click", LogOut);
+}
+
+// --- NAVEGACIÓN ---
+function Navegar(evt) {
+    OcultarPantallas();
+    const ruta = evt.detail.to;
+
+    if (ruta === "/habitos" && !SesionGoalifyActiva()) {
+        invokeToast("Inicia sesión para acceder a tus hábitos.", "warning");
+        ION_ROUTER.push("/login");
+        return;
+    } else if (ruta === "/" || ruta === "") {
+        MostrarPantalla(HOME);
+    } else if (ruta === "/registro") {
+        MostrarPantalla(REGISTRO);
+        PoblarSelectPaises();
+    } else if (ruta === "/login") {
+        MostrarPantalla(LOGIN);
+    } else if (ruta === "/ver-evaluaciones") {
+        MostrarPantalla(VER_EVALUACIONES);
+        CargarEvaluaciones();
+        ActualizarDashboard();
+    } else if (ruta === "/agregar-evaluacion") {
+        MostrarPantalla(AGREGAR_EVALUACION);
+        PoblarSelectObjetivos();
+    } else if (ruta === "/filtro-evaluaciones") {
+        MostrarPantalla(FILTRO_EVALUACIONES);
+        FiltrarEvaluaciones();
+    } else if (ruta === "/habitos") {
+        MostrarPantalla(HABITOS);
+    } else if (ruta === "/mapa") {
+        MostrarPantalla(MAPA);
+        ActualizarDashboard();
+        setTimeout(() => { CrearMapa(); }, 300);
+    }
+}
+
+function OcultarPantallas() {
+    const pantallas = [HOME, REGISTRO, LOGIN, VER_EVALUACIONES, AGREGAR_EVALUACION, FILTRO_EVALUACIONES, MAPA, HABITOS];
+    pantallas.forEach(p => {
+        if (!p || p.style.display === "none") return;
+        p.classList.remove("goalify-page-enter");
+        p.classList.add("goalify-page-leave");
+        window.setTimeout(() => {
+            if (!p.classList.contains("goalify-page-leave")) return;
+            p.style.display = "none";
+            p.classList.remove("goalify-page-leave");
+        }, 220);
+    });
+}
+
+function MostrarPantalla(pantalla) {
+    if (!pantalla) return;
+    pantalla.classList.remove("goalify-page-leave");
+    pantalla.style.display = "block";
+    requestAnimationFrame(() => {
+        pantalla.classList.remove("goalify-page-enter");
+        void pantalla.offsetWidth;
+        pantalla.classList.add("goalify-page-enter");
+    });
+    window.setTimeout(() => pantalla.classList.remove("goalify-page-enter"), 620);
+}
+
+function ArmarMenu() {
+    const hayToken = SesionGoalifyActiva();
+    const menuContenedor = document.querySelector("#menu-opciones");
+    const btnSalir = document.querySelector("#btnLogOutMenu");
+
+    const nombreUsuario = localStorage.getItem("goalify.username");
+    document.querySelector("#menu-user-name").textContent = hayToken && nombreUsuario
+        ? nombreUsuario
+        : "Hola";
+
+    if (hayToken) {
+        menuContenedor.innerHTML = `
+            <ion-item href="/habitos" onclick="CerrarMenu()"> <ion-icon name="checkbox-outline" slot="start"></ion-icon> Hábitos</ion-item>
+            <ion-item href="/ver-evaluaciones" onclick="CerrarMenu()"> <ion-icon name="list" slot="start"></ion-icon> Mi Progreso</ion-item>
+            <ion-item href="/agregar-evaluacion" onclick="CerrarMenu()"> <ion-icon name="add-circle" slot="start"></ion-icon> Nueva Meta</ion-item>
+            <ion-item href="/mapa" onclick="CerrarMenu()"> <ion-icon name="map" slot="start"></ion-icon> Comunidad</ion-item>
+        `;
+        btnSalir.style.display = "block";
+    } else {
+        menuContenedor.innerHTML = `
+            <ion-item href="/habitos" onclick="CerrarMenu()"> <ion-icon name="checkbox-outline" slot="start"></ion-icon> Hábitos</ion-item>
+            <ion-item href="/registro" onclick="CerrarMenu()">Registro</ion-item>
+            <ion-item href="/login" onclick="CerrarMenu()">Login</ion-item>
+        `;
+        btnSalir.style.display = "none";
+    }
+}
+
+function CerrarMenu() { MENU.close(); }
+
+// --- USUARIOS ---
+async function LogOut(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    const confirmed = await confirmAction({
+        title: "Cerrar sesión",
+        message: "Tu progreso de metas seguirá guardado. ¿Quieres salir de Goalify?",
+        confirmLabel: "Sí, salir",
+        danger: true
+    });
+    if (!confirmed) return;
+
+    LimpiarSesionGoalify();
+    await window.actualizarSesionHabitos?.(false);
+    if (typeof MENU !== 'undefined' && MENU) { MENU.close(); }
+    setTimeout(() => {
+        window.location.href = window.location.origin + window.location.pathname;
+    }, 100);
+}
+async function TomarDatosRegistro() {
+    const usuario = document.querySelector("#txtRegistroNombre").value;
+    const password = document.querySelector("#txtRegistroPassword").value;
+    const idPais = document.querySelector("#slcRegistroPais").value;
+
+    if (!usuario || !password || !idPais) return invokeToast("Completa los campos", "warning");
+
+    await PrenderLoading("Registrando...");
+    try {
+        const response = await fetch(`${URL_BASE}usuarios.php`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ usuario, password, idPais: Number(idPais) })
+        });
+        if (response.ok) {
+            invokeToast("¡Cuenta creada!", "success");
+            ION_ROUTER.push("/login");
+        } else {
+            const data = await response.json();
+            invokeToast(data.mensaje || "Error al registrar");
+        }
+    } catch (e) { invokeToast("Error de conexión"); }
+    finally { ApagarLoading(); }
+}
+
+async function ConfirmarLogOut() {
+    const confirmed = await confirmAction({
+        title: "Cerrar sesión",
+        message: "¿Deseas salir de Goalify?",
+        confirmLabel: "Sí, salir",
+        danger: true
+    });
+    if (!confirmed) return;
+
+    LimpiarSesionGoalify();
+    await window.actualizarSesionHabitos?.(false);
+    if (typeof MENU !== 'undefined' && MENU) { MENU.close(); }
+    window.location.href = window.location.origin + window.location.pathname;
+}
+
+async function TomarDatosLogin() {
+    const usuario = document.querySelector("#txtLoginNombre").value;
+    const password = document.querySelector("#txtLoginPassword").value;
+
+    if (!usuario || !password) return invokeToast("Ingresa tus datos");
+
+    await PrenderLoading("Entrando...");
+    try {
+        const response = await fetch(`${URL_BASE}login.php`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ usuario, password })
+        });
+        const data = await response.json();
+        if (response.ok) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("userId", data.id);
+            localStorage.setItem("goalify.username", usuario);
+            ActualizarSesionHabitos(true, true);
+            ArmarMenu();
+            ION_ROUTER.push("/ver-evaluaciones");
+        } else {
+            invokeToast(data.mensaje || "Error de login", "danger");
+        }
+    } catch (e) { invokeToast("Error de conexión"); }
+    finally { ApagarLoading(); }
+}
+
+// --- EVALUACIONES ---
+async function CargarEvaluaciones() {
+    const listaEvaluaciones = document.querySelector("#lista-evaluaciones");
+    if (!listaEvaluaciones) return;
+
+    listaEvaluaciones.innerHTML = `
+    <div class="eval-card loading-card">
+        <ion-skeleton-text animated class="loading-avatar"></ion-skeleton-text>
+        <div class="loading-copy">
+            <ion-skeleton-text animated class="loading-line-main"></ion-skeleton-text>
+            <ion-skeleton-text animated class="loading-line-secondary"></ion-skeleton-text>
+        </div>
+    </div>`.repeat(4);
+
+    try {
+        if (Object.keys(objetivosCargados).length === 0) await PoblarSelectObjetivos();
+        const evaluaciones = await ObtenerEvaluaciones();
+
+        if (!evaluaciones || evaluaciones.length === 0) {
+            listaEvaluaciones.innerHTML = `<div class="empty-state-message"><ion-icon name="file-tray-outline"></ion-icon><p>No hay registros.</p></div>`;
+            return;
+        }
+        RenderizarCards(evaluaciones, listaEvaluaciones);
+    } catch (error) {
+        listaEvaluaciones.innerHTML = `<p class="error-message">${error.message}</p>`;
+    }
+}
+
+async function AgregarEvaluacion() {
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+    const idObjetivo = document.querySelector("#slcObjetivos").value;
+    const calificacion = parseInt(document.querySelector("#nmbCalificacion").value);
+    const fecha = document.querySelector("#datetimeFechaEvaluacion").value?.split("T")[0];
+
+    if (!idObjetivo || isNaN(calificacion) || !fecha) return invokeToast("Faltan datos", "warning");
+
+    await PrenderLoading("Guardando...");
+    try {
+        const response = await fetch(`${URL_BASE}evaluaciones.php`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "token": token, "iduser": userId },
+            body: JSON.stringify({ idObjetivo: Number(idObjetivo), idUsuario: Number(userId), calificacion, fecha })
+        });
+
+        if (response.ok) {
+            invokeToast("¡Meta guardada!", "success", "checkmark-circle");
+            document.querySelector("#nmbCalificacion").value = "";
+            ION_ROUTER.push("/ver-evaluaciones");
+        } else {
+            const err = await response.json();
+            invokeToast(err.mensaje, "danger");
+        }
+    } catch (e) { invokeToast("Error al guardar"); }
+    finally { ApagarLoading(); }
+}
+
+function RenderizarCards(lista, contenedor) {
+    let html = "";
+    const listaInvertida = [...lista].reverse();
+
+    listaInvertida.forEach(ev => {
+        const fechaObj = parseFechaLocal(ev.fecha);
+        const fechaFormateada = fechaObj.toLocaleDateString("es-ES");
+        const objetivoFull = objetivosCargados[ev.idObjetivo] || "🎯 Objetivo";
+        const emoji = objetivoFull.split(" ")[0];
+        const nombre = objetivoFull.replace(emoji, "").trim();
+
+        let claseColor = ev.calificacion > 0 ? "card-positive" : (ev.calificacion < 0 ? "card-negative" : "card-neutral");
+
+        html += `
+            <div class="eval-card ${claseColor}">
+                <div class="eval-icon">${emoji}</div>
+                <div class="eval-info">
+                    <p class="eval-name">${nombre}</p>
+                    <p class="eval-date">${fechaFormateada}</p>
+                </div>
+                <div class="eval-score">${ev.calificacion}</div>
+                <ion-button fill="clear" color="danger" onclick="prepararEliminacion(${ev.id})">
+                    <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+            </div>
+        `;
+    });
+    contenedor.innerHTML = html;
+}
+
+async function ObtenerEvaluaciones() {
+    const response = await fetch(`${URL_BASE}evaluaciones.php?idUsuario=${localStorage.getItem("userId")}`, {
+        headers: {
+            "Content-Type": "application/json",
+            "token": localStorage.getItem("token"),
+            "iduser": localStorage.getItem("userId")
+        }
+    });
+    const data = await response.json();
+    return data.evaluaciones || [];
+}
+
+async function prepararEliminacion(id) {
+    const confirmed = await confirmAction({
+        title: "Eliminar evaluación",
+        message: "Esta evaluación se borrará permanentemente.",
+        confirmLabel: "Eliminar",
+        danger: true
+    });
+    if (confirmed) await EjecutarEliminacion(id);
+}
+
+async function EjecutarEliminacion(id) {
+    await PrenderLoading("Borrando...");
+    try {
+        const response = await fetch(`${URL_BASE}evaluaciones.php?idEvaluacion=${id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "token": localStorage.getItem("token"),
+                "iduser": localStorage.getItem("userId")
+            }
+        });
+        if (response.ok) {
+            invokeToast("Eliminado", "success");
+            CargarEvaluaciones();
+            ActualizarDashboard();
+        }
+    } catch (e) { invokeToast("Error al borrar"); }
+    finally { ApagarLoading(); }
+}
+
+// --- DASHBOARD ---
+async function ActualizarDashboard() {
+    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    try {
+        const response = await fetch(`${URL_BASE}evaluaciones.php?idUsuario=${userId}`, {
+            headers: { "Content-Type": "application/json", "token": token, "iduser": userId }
+        });
+        const data = await response.json();
+        const lista = data.evaluaciones || [];
+
+        const promedio = lista.length > 0 ? (lista.reduce((a, b) => a + b.calificacion, 0) / lista.length).toFixed(1) : "--";
+        const hoyStr = new Date().toISOString().split("T")[0];
+        const hoyEv = lista.find(ev => ev.fecha === hoyStr);
+
+        document.querySelectorAll("#puntajeGlobalListar, #puntajeGlobalMapa").forEach(el => el.textContent = promedio);
+        document.querySelectorAll("#puntajeDiarioListar, #puntajeDiarioMapa").forEach(el => el.textContent = hoyEv ? hoyEv.calificacion : "--");
+    } catch (e) { console.warn("Dashboard offline"); }
+}
+
+async function FiltrarEvaluaciones() {
+    const rango = document.querySelector("#slcRangoFechas").value;
+    const listaFiltro = document.querySelector("#lista-evaluaciones-filtradas");
+    if (!listaFiltro) return;
+
+    await PrenderLoading("Filtrando...");
+    try {
+        const evaluaciones = await ObtenerEvaluaciones();
+        const hoy = new Date();
+        hoy.setHours(0, 0, 0, 0);
+
+        let filtradas = evaluaciones.filter(ev => {
+            if (rango === "todo") return true;
+            const fechaEv = parseFechaLocal(ev.fecha);
+            const diferenciaDias = (hoy - fechaEv) / (1000 * 60 * 60 * 24);
+            return rango === "semana" ? diferenciaDias <= 7 : diferenciaDias <= 30;
+        });
+
+        document.querySelector("#txtResumenFiltro").textContent = `Resultados: ${filtradas.length}`;
+        RenderizarCards(filtradas, listaFiltro);
+    } catch (e) { invokeToast("Error filtros"); }
+    finally { ApagarLoading(); }
+}
+
+// --- MAPA ---
+function CrearMapa() {
+    if (mapaL) mapaL.remove();
+    mapaL = L.map('map', { zoomControl: false }).setView([-34.89, -56.15], 2);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 20
+    }).addTo(mapaL);
+    CargarMarcadores();
+}
+
+async function CargarMarcadores() {
+    try {
+        const [resP, resU] = await Promise.all([
+            fetch(`${URL_BASE}paises.php`),
+            fetch(`${URL_BASE}usuariosPorPais.php`, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "iduser": localStorage.getItem("userId"),
+                    "token": localStorage.getItem("token")
+                }
+            })
+        ]);
+        const paisesInfo = (await resP.json()).paises;
+        const usuariosPais = (await resU.json()).paises;
+
+        usuariosPais.forEach(up => {
+            const p = paisesInfo.find(
+                info => String(info.id) === String(up.id)
+            );
+            const coordinates = p
+                ? [Number(p.latitude), Number(p.longitude)]
+                : null;
+            if (
+                coordinates &&
+                coordinates.every(Number.isFinite)
+            ) {
+                const cantidad = Number(up.cantidadDeUsuarios) || 0;
+                const marker = L.marker(coordinates, {
+                    icon: L.divIcon({
+                        className: "user-count-marker",
+                        html: `<span>${cantidad}</span>`,
+                        iconSize: [38, 38],
+                        iconAnchor: [19, 19],
+                        popupAnchor: [0, -20]
+                    })
+                }).addTo(mapaL);
+                marker.on('click', () => {
+                    document.querySelector("#sheet-country-name").textContent =
+                        p?.name || up.nombre || "País";
+                    document.querySelector("#sheet-user-count").textContent = `${cantidad} Usuarios`;
+                    document.querySelector("#country-details-sheet").classList.add("active");
+                });
+            }
+        });
+        setTimeout(() => mapaL.invalidateSize(), 200);
+    } catch (e) { console.error("Mapa offline"); }
+}
+
+function cerrarPanelMapa() { document.querySelector("#country-details-sheet").classList.remove("active"); }
+
+// --- UTILS ---
+async function PoblarSelectPaises() {
+    const res = await fetch(`${URL_BASE}paises.php`);
+    const data = await res.json();
+    const select = document.querySelector("#slcRegistroPais");
+    if(select) select.innerHTML = data.paises.map(p => `<ion-select-option value="${p.id}">${p.name}</ion-select-option>`).join("");
+}
+
+async function PoblarSelectObjetivos() {
+    const res = await fetch(`${URL_BASE}objetivos.php`, {
+        headers: {
+            "Content-Type": "application/json",
+            "token": localStorage.getItem("token"),
+            "iduser": localStorage.getItem("userId")
+        }
+    });
+    const data = await res.json();
+    const select = document.querySelector("#slcObjetivos");
+    if (!select) return;
+    select.innerHTML = data.objetivos.map(o => {
+        const nombre = `${decodeHtml(o.emoji)} ${o.nombre}`;
+        objetivosCargados[o.id] = nombre;
+        return `<ion-select-option value="${o.id}">${nombre}</ion-select-option>`;
+    }).join("");
+}
+
+function decodeHtml(html) {
+    const txt = document.createElement("textarea");
+    txt.innerHTML = html;
+    return txt.value;
+}
+
+function parseFechaLocal(s) {
+    const p = s.split("-");
+    return new Date(p[0], p[1] - 1, p[2]);
+}
+
+// --- INTERFAZ UNIFICADA ---
+async function PrenderLoading(mensaje) {
+    if (loadingElement) return;
+    loadingElement = document.createElement("div");
+    loadingElement.className = "goalify-loading";
+    loadingElement.setAttribute("role", "status");
+    loadingElement.setAttribute("aria-live", "polite");
+    loadingElement.innerHTML = `
+        <div class="goalify-loading-card">
+            <span class="goalify-spinner" aria-hidden="true"></span>
+            <span>${mensaje}</span>
+        </div>`;
+    document.body.appendChild(loadingElement);
+}
+
+async function ApagarLoading() {
+    if (loadingElement) {
+        loadingElement.remove();
+        loadingElement = null;
+    }
+}
+
+async function invokeToast(message, color = "dark", icon = "information-circle-outline") {
+    let stack = document.querySelector(".goalify-toast-stack");
+    if (!stack) {
+        stack = document.createElement("div");
+        stack.className = "goalify-toast-stack";
+        stack.setAttribute("aria-live", "polite");
+        stack.setAttribute("aria-atomic", "false");
+        document.body.appendChild(stack);
+    }
+
+    const icons = {
+        success: "✓",
+        warning: "!",
+        danger: "×",
+        dark: "•"
+    };
+    const toast = document.createElement("div");
+    toast.className = `goalify-toast ${color}`;
+    toast.setAttribute("role", color === "danger" ? "alert" : "status");
+    toast.innerHTML = `
+        <span class="goalify-toast-icon" aria-hidden="true">${icons[color] || "•"}</span>
+        <span class="goalify-toast-copy">${message}</span>`;
+    stack.appendChild(toast);
+
+    window.setTimeout(() => {
+        toast.classList.add("is-leaving");
+        window.setTimeout(() => {
+            toast.remove();
+            if (!stack.childElementCount) stack.remove();
+        }, 280);
+    }, 2300);
+}
+
+function FinalizarArranque() {
+    const splash = document.querySelector("#goalify-splash");
+    if (!splash || splash.classList.contains("is-hidden")) return;
+    splash.classList.add("is-hidden");
+    document.body.classList.remove("goalify-starting");
+    splash.addEventListener("transitionend", () => splash.remove(), { once: true });
+    window.setTimeout(() => splash.remove(), 800);
+}
+
+if (document.readyState === "complete") {
+    window.setTimeout(FinalizarArranque, 720);
+} else {
+    window.addEventListener("load", () => window.setTimeout(FinalizarArranque, 720), { once: true });
+}
+    </script>
+
+    <script>
+(() => {
+  const STORAGE_KEY = "goalify.habits.v1";
+  const root = document.querySelector("#pantalla-habitos");
+  const dialog = document.querySelector("#activity-dialog");
+  const form = document.querySelector("#activity-form");
+  const emptyState = document.querySelector("#empty-state");
+  const management = document.querySelector("#activity-management");
+  const activityList = document.querySelector("#activity-list");
+  const detail = document.querySelector("#dashboard-detail");
+  const previewList = document.querySelector("#dashboard-preview-list");
+  const previewEmpty = document.querySelector("#dashboard-preview-empty");
+  const todayBoard = document.querySelector("#today-board");
+  const todoList = document.querySelector("#todo-list");
+  const doneList = document.querySelector("#done-list");
+  const statusMessage = document.querySelector("#status-message");
+  const appError = document.querySelector("#app-error");
+  const targetInput = document.querySelector("#activity-target");
+  const reminderFieldset = document.querySelector("#activity-reminder-times-fieldset");
+  const reminderTimes = document.querySelector("#activity-reminder-times");
+  let selectedView = null;
+
+  const defaultState = {
+    activities: [],
+    completions: {},
+    settings: { reminderTime: "09:00", endOfDayTime: "00:00" }
+  };
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return {
+        activities: Array.isArray(saved?.activities) ? saved.activities : [],
+        completions: saved?.completions && typeof saved.completions === "object" ? saved.completions : {},
+        settings: { ...defaultState.settings, ...(saved?.settings || {}) }
+      };
+    } catch (error) {
+      showError("No se pudieron recuperar tus hábitos. Se inició una lista nueva.");
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+
+  let state = loadState();
+
+  function getLocalNotifications() {
+    return window.Capacitor?.Plugins?.LocalNotifications || null;
+  }
+
+  async function scheduleAndReport(successMessage, allowEmpty = false) {
+    const notifications = getLocalNotifications();
+    if (!notifications) {
+      showActionMessage("Avisos no disponibles", "No se pudo conectar el servicio de notificaciones. Reinicia la app y vuelve a intentarlo.");
+      return false;
+    }
+
+    try {
+      showActionMessage("Avisos programados", successMessage);
+      const scheduled = await scheduleHabitNotifications(true);
+      if (scheduled === null) {
+        showActionMessage("Permiso requerido", "Activa las notificaciones para recibir los recordatorios.");
+        return false;
+      }
+      if (scheduled === 0 && !allowEmpty) {
+        showActionMessage("Sin fecha futura", "Elige una hora posterior para recibir el aviso.");
+        return false;
+      }
+      return true;
+    } catch (error) {
+      console.error("No se pudieron programar los avisos", error);
+      showActionMessage("No se pudieron programar", "Revisa los permisos de notificaciones y vuelve a guardar.");
+      return false;
+    }
+  }
+
+  function notificationId(activityId, occurrence, reminderIndex) {
+    let hash = 0;
+    for (const character of activityId) {
+      hash = ((hash << 5) - hash + character.charCodeAt(0)) | 0;
+    }
+    return (hash >>> 0) % 100000000 + occurrence * 1000 + reminderIndex;
+  }
+
+  function nextOccurrence(activity, from = new Date()) {
+    const start = parseDate(activity.start);
+    const cursor = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    if (cursor < start) return start;
+    if (activity.unit === "once") return start;
+
+    if (activity.unit === "day") {
+      const elapsed = dayDifference(start, cursor);
+      const offset = (activity.frequency - (elapsed % activity.frequency)) % activity.frequency;
+      cursor.setDate(cursor.getDate() + offset);
+      return cursor;
+    }
+
+    if (activity.unit === "week") {
+      const startWeek = new Date(start);
+      startWeek.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+      const cursorWeek = new Date(cursor);
+      cursorWeek.setDate(cursor.getDate() - ((cursor.getDay() + 6) % 7));
+      const elapsedWeeks = dayDifference(startWeek, cursorWeek) / 7;
+      const offset = (activity.frequency - (elapsedWeeks % activity.frequency)) % activity.frequency;
+      cursorWeek.setDate(cursorWeek.getDate() + offset * 7);
+      return cursorWeek;
+    }
+
+    const cursorMonth = new Date(cursor.getFullYear(), cursor.getMonth(), start.getDate());
+    if (cursorMonth < cursor) cursorMonth.setMonth(cursorMonth.getMonth() + 1);
+    const elapsedMonths = (cursorMonth.getFullYear() - start.getFullYear()) * 12
+      + cursorMonth.getMonth() - start.getMonth();
+    const offset = (activity.frequency - (elapsedMonths % activity.frequency)) % activity.frequency;
+    cursorMonth.setMonth(cursorMonth.getMonth() + offset);
+    return cursorMonth;
+  }
+
+  async function ensureNotificationPermission() {
+    const notifications = getLocalNotifications();
+    if (!notifications) return false;
+    let permission = await notifications.checkPermissions();
+    if (permission.display !== "granted") permission = await notifications.requestPermissions();
+    const exactPermission = await notifications.checkExactNotificationSetting();
+    document.querySelector("#exact-alarm-notice").classList.toggle(
+      "d-none",
+      permission.display === "granted" && exactPermission.exact_alarm === "granted"
+    );
+    return permission.display === "granted";
+  }
+
+  async function configureExactNotifications() {
+    const notifications = getLocalNotifications();
+    if (!notifications) return;
+    await notifications.changeExactNotificationSetting();
+    await ensureNotificationPermission();
+  }
+
+  async function scheduleHabitNotifications(force = false) {
+    const notifications = getLocalNotifications();
+    if (!notifications) return false;
+    if (!(await ensureNotificationPermission())) return null;
+
+    await notifications.createChannel({
+      id: "goalify-habits",
+      name: "Recordatorios Goalify",
+      description: "Avisos de tus actividades programadas",
+      importance: 4,
+      visibility: 1,
+      vibration: true
+    });
+    const pending = (await notifications.getPending()).notifications;
+    if (!force && pending.length) return pending.length;
+    if (pending.length) await notifications.cancel({ notifications: pending });
+
+    const defaultReminder = state.settings.reminderTime || "09:00";
+    const scheduled = [];
+    const horizon = 12;
+
+    state.activities.forEach((activity) => {
+      const times = activity.target > 1 && Array.isArray(activity.reminderTimes) && activity.reminderTimes.length === activity.target
+        ? activity.reminderTimes.map((time) => time || defaultReminder)
+        : Array.from({ length: activity.target }, () => defaultReminder);
+      let occurrenceDate = nextOccurrence(activity);
+
+      const occurrences = activity.unit === "once" ? 1 : horizon;
+      for (let occurrence = 0; occurrence < occurrences; occurrence += 1) {
+        times.forEach((time, reminderIndex) => {
+          const [hours, minutes] = time.split(":").map(Number);
+          const at = new Date(occurrenceDate);
+          at.setHours(hours, minutes, 0, 0);
+          if (at > new Date()) {
+            scheduled.push({
+              id: notificationId(activity.id, occurrence, reminderIndex),
+              title: "Goalify · Tu actividad te espera",
+              body: activity.title,
+              channelId: "goalify-habits",
+              schedule: { at, allowWhileIdle: true },
+              smallIcon: "ic_goalify_notification"
+            });
+          }
+        });
+
+        if (activity.unit === "once") break;
+        if (activity.unit === "day") occurrenceDate.setDate(occurrenceDate.getDate() + activity.frequency);
+        else if (activity.unit === "week") occurrenceDate.setDate(occurrenceDate.getDate() + activity.frequency * 7);
+        else occurrenceDate.setMonth(occurrenceDate.getMonth() + activity.frequency);
+      }
+    });
+
+    if (scheduled.length) await notifications.schedule({ notifications: scheduled });
+    return scheduled.length;
+  }
+
+  async function sendTestNotification() {
+    const notifications = getLocalNotifications();
+    if (!notifications) {
+      showActionMessage("Avisos no disponibles", "No se pudo conectar el servicio de notificaciones.");
+      return;
+    }
+    try {
+      showActionMessage("Prueba programada", "Recibirás una notificación en unos segundos.");
+      if (!(await ensureNotificationPermission())) {
+        showActionMessage("Permiso requerido", "Activa las notificaciones para probar los avisos.");
+        return;
+      }
+      await notifications.createChannel({
+        id: "goalify-habits",
+        name: "Recordatorios Goalify",
+        description: "Avisos de tus actividades programadas",
+        importance: 4,
+        visibility: 1,
+        vibration: true
+      });
+      await notifications.schedule({
+        notifications: [{
+          id: 2147483647,
+          title: "Goalify · Aviso de prueba",
+          body: "Las notificaciones están funcionando.",
+          channelId: "goalify-habits",
+          schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true },
+          smallIcon: "ic_goalify_notification"
+        }]
+      });
+    } catch (error) {
+      console.error("No se pudo probar la notificación", error);
+      showActionMessage("Prueba no disponible", "Revisa los permisos de notificaciones y vuelve a intentarlo.");
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
+    } catch (error) {
+      showError("No se pudo guardar el cambio en este dispositivo.");
+      return false;
+    }
+  }
+
+  function showError(message) {
+    appError.textContent = message;
+    appError.classList.remove("d-none");
+  }
+
+  function showStatus(message) {
+    statusMessage.textContent = message;
+    statusMessage.classList.remove("d-none");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    })[character]);
+  }
+
+  function dateKey(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function parseDate(value) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day);
+  }
+
+  function dayDifference(from, to) {
+    const utcFrom = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+    const utcTo = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+    return Math.round((utcTo - utcFrom) / 86400000);
+  }
+
+  function isDue(activity, date) {
+    const start = parseDate(activity.start);
+    const difference = dayDifference(start, date);
+    if (difference < 0) return false;
+    if (activity.unit === "once") return dateKey(date) === dateKey(start);
+    if (activity.unit === "day") return difference % activity.frequency === 0;
+    if (activity.unit === "week") {
+      const weekStart = new Date(date);
+      weekStart.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+      const startWeek = new Date(start);
+      startWeek.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+      const weeksSinceStart = dayDifference(startWeek, weekStart) / 7;
+      return dateKey(date) === dateKey(weekStart)
+        && weeksSinceStart >= 0
+        && weeksSinceStart % activity.frequency === 0;
+    }
+    const monthDifference = (date.getFullYear() - start.getFullYear()) * 12 + date.getMonth() - start.getMonth();
+    return monthDifference >= 0 && monthDifference % activity.frequency === 0 && date.getDate() === start.getDate();
+  }
+
+  function completedFor(activityId, key = dateKey()) {
+    return Number(state.completions[key]?.[activityId] || 0);
+  }
+
+  function activitiesForRange(days, offset = 0) {
+    const today = new Date();
+    const result = new Map();
+    for (let index = offset; index < offset + days; index += 1) {
+      const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + index);
+      state.activities.forEach((activity) => {
+        if (isDue(activity, date) && !result.has(activity.id)) result.set(activity.id, { activity, date });
+      });
+    }
+    return [...result.values()];
+  }
+
+  function renderDashboard() {
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const todayDue = state.activities.filter((activity) => isDue(activity, today));
+    const tomorrowDue = state.activities.filter((activity) => isDue(activity, tomorrow));
+    const todayPending = todayDue.filter((activity) =>
+      completedFor(activity.id) < activity.target).length;
+
+    const counts = {
+      today: todayPending,
+      tomorrow: tomorrowDue.length,
+      week: activitiesForRange(7).length,
+      month: activitiesForRange(30).length
+    };
+
+    Object.entries(counts).forEach(([view, count]) => {
+      document.querySelector(`[data-dashboard-count="${view}"]`).textContent = count;
+    });
+    document.querySelector("#activity-count").textContent =
+      `${state.activities.length} ${state.activities.length === 1 ? "actividad" : "actividades"}`;
+    document.querySelector("#management-count").textContent = state.activities.length;
+    emptyState.classList.toggle("d-none", state.activities.length > 0);
+    management.classList.toggle("d-none", state.activities.length === 0);
+    document.querySelector("#management-empty").classList.toggle("d-none", state.activities.length > 0);
+    renderManagement();
+    renderToday();
+    syncWidget();
+    if (selectedView) renderDetail(selectedView);
+  }
+
+  function getHabitsWidget() {
+    return window.Capacitor?.Plugins?.HabitsWidget || null;
+  }
+
+  function periodStartFor(activity, date = new Date()) {
+    if (activity.unit === "once") return activity.start;
+    if (activity.unit === "week") {
+      const start = new Date(date);
+      start.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+      return dateKey(start);
+    }
+    if (activity.unit === "month") {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-01`;
+    }
+    return dateKey(date);
+  }
+
+  async function syncWidget() {
+    const widget = getHabitsWidget();
+    if (!widget) return;
+    const today = new Date();
+    const activities = state.activities
+      .filter((activity) => isDue(activity, today))
+      .map((activity) => {
+        const completedCount = completedFor(activity.id);
+        return {
+          id: activity.id,
+          title: activity.title,
+          isDue: true,
+          remaining: Math.max(0, activity.target - completedCount),
+          completedCount,
+          periodStart: periodStartFor(activity, today)
+        };
+      });
+    try {
+      await widget.updateWidget({ activities });
+    } catch (error) {
+      console.warn("No se pudo actualizar el widget de hábitos.", error);
+    }
+  }
+
+  async function consumeWidgetActions() {
+    const widget = getHabitsWidget();
+    if (!widget) return;
+    try {
+      const { actions = [] } = await widget.consumeActions();
+      if (!actions.length) return;
+      actions.forEach(({ activityId }) => {
+        const activity = state.activities.find((item) => item.id === activityId);
+        if (!activity) return;
+        const key = dateKey();
+        state.completions[key] ||= {};
+        state.completions[key][activityId] = Math.min(
+          activity.target,
+          Number(state.completions[key][activityId] || 0) + 1
+        );
+      });
+      if (saveState()) renderDashboard();
+    } catch (error) {
+      console.warn("No se pudieron sincronizar las acciones del widget.", error);
+    }
+  }
+
+  function renderManagement() {
+    activityList.innerHTML = state.activities.map((activity) => `
+      <article class="activity-item">
+        <div class="task-copy">
+          <span class="activity-title">${escapeHtml(activity.title)}</span>
+          <span class="activity-note">${escapeHtml(activity.note || `${activity.frequency} ${frequencyLabel(activity.unit)} · ${activity.target} ${activity.target === 1 ? "vez" : "veces"}`)}</span>
+        </div>
+        <div class="activity-actions">
+          <button class="activity-action" type="button" data-action="edit" data-id="${escapeHtml(activity.id)}" aria-label="Editar ${escapeHtml(activity.title)}">✎</button>
+          <button class="activity-action delete" type="button" data-action="delete" data-id="${escapeHtml(activity.id)}" aria-label="Eliminar ${escapeHtml(activity.title)}">×</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function frequencyLabel(unit) {
+    return unit === "once" ? "una sola vez" : unit === "day" ? "día(s)" : unit === "week" ? "semana(s)" : "mes(es)";
+  }
+
+  function renderToday() {
+    const today = new Date();
+    const due = state.activities.filter((activity) => isDue(activity, today));
+    const pending = due.filter((activity) => completedFor(activity.id) < activity.target);
+    const done = due.filter((activity) => completedFor(activity.id) >= activity.target);
+    todoList.innerHTML = pending.map((activity) => taskTemplate(activity, false)).join("");
+    doneList.innerHTML = done.map((activity) => taskTemplate(activity, true)).join("");
+    document.querySelector("#todo-count").textContent = pending.length;
+    document.querySelector("#done-count").textContent = done.length;
+    document.querySelector("#todo-empty").classList.toggle("d-none", pending.length > 0);
+    document.querySelector("#done-empty").classList.toggle("d-none", done.length > 0);
+  }
+
+  function taskTemplate(activity, done) {
+    const completed = completedFor(activity.id);
+    return `
+      <article class="task-item${done ? " is-done" : ""}">
+        <button class="task-check" type="button" data-action="complete" data-id="${escapeHtml(activity.id)}" aria-label="${done ? "Reiniciar" : "Completar"} ${escapeHtml(activity.title)}">${done ? "✓" : ""}</button>
+        <div class="task-copy">
+          <span class="task-title">${escapeHtml(activity.title)}</span>
+          ${activity.note ? `<span class="task-note">${escapeHtml(activity.note)}</span>` : ""}
+        </div>
+        <span class="task-progress">${completed}/${activity.target}</span>
+      </article>
+    `;
+  }
+
+  function renderDetail(view) {
+    selectedView = view;
+    const labels = {
+      today: ["Hoy", "Tus repeticiones pendientes para hoy."],
+      tomorrow: ["Mañana", "Actividades previstas para mañana."],
+      week: ["Esta semana", "Actividades previstas durante los próximos 7 días."],
+      month: ["Este mes", "Actividades previstas durante los próximos 30 días."]
+    };
+    document.querySelector("#dashboard-detail-title").textContent = labels[view][0];
+    document.querySelector("#dashboard-detail-description").textContent = labels[view][1];
+    detail.classList.remove("d-none");
+    document.querySelectorAll("[data-dashboard-view]").forEach((card) =>
+      card.classList.toggle("is-selected", card.dataset.dashboardView === view));
+
+    if (view === "today") {
+      todayBoard.classList.remove("d-none");
+      document.querySelector("#dashboard-preview").classList.add("d-none");
+      renderToday();
+      return;
+    }
+
+    const today = new Date();
+    const items = view === "tomorrow"
+      ? state.activities.filter((activity) => isDue(activity, new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)))
+        .map((activity) => ({ activity, date: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1) }))
+      : activitiesForRange(view === "week" ? 7 : 30);
+    todayBoard.classList.add("d-none");
+    document.querySelector("#dashboard-preview").classList.remove("d-none");
+    previewList.innerHTML = items.map(({ activity, date }) => `
+      <article class="task-item">
+        <div class="task-copy">
+          <span class="task-title">${escapeHtml(activity.title)}</span>
+          <span class="task-note">${date.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" })}</span>
+        </div>
+        <span class="task-progress">${activity.target} ${activity.target === 1 ? "vez" : "veces"}</span>
+      </article>
+    `).join("");
+    previewEmpty.textContent = "No hay actividades previstas para este periodo.";
+    previewEmpty.classList.toggle("d-none", items.length > 0);
+  }
+
+  function openDialog(activity = null) {
+    form.reset();
+    document.querySelector("#activity-id").value = activity?.id || "";
+    document.querySelector("#dialog-title").textContent = activity ? "Editar actividad" : "Nueva actividad";
+    document.querySelector("#activity-title").value = activity?.title || "";
+    document.querySelector("#activity-note").value = activity?.note || "";
+    document.querySelector("#frequency-amount").value = activity?.frequency || 1;
+    document.querySelector("#frequency-unit").value = activity?.unit || "day";
+    targetInput.value = activity?.target || 1;
+    document.querySelector("#activity-start").value = activity?.start || dateKey();
+    updateReminderFields();
+    updateFrequencyControls();
+    if (Array.isArray(activity?.reminderTimes)) {
+      [...reminderTimes.querySelectorAll("input")].forEach((input, index) => {
+        input.value = activity.reminderTimes[index] || state.settings.reminderTime;
+      });
+    }
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    window.setTimeout(() => document.querySelector("#activity-title").focus(), 0);
+  }
+
+  function closeDialog() {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  }
+
+  function updateReminderFields() {
+    const target = Math.max(1, Number(targetInput.value) || 1);
+    reminderFieldset.classList.toggle("d-none", target <= 1);
+    reminderTimes.innerHTML = Array.from({ length: target }, (_, index) =>
+      `<label class="time-setting"><span>Repetición ${index + 1}</span><input class="form-control time-input" type="time" value="${state.settings.reminderTime}" required></label>`
+    ).join("");
+  }
+
+  function updateFrequencyControls() {
+    const isOnce = document.querySelector("#frequency-unit").value === "once";
+    document.querySelector("#frequency-amount").disabled = isOnce;
+    document.querySelector("#frequency-amount").value = isOnce ? 1 : document.querySelector("#frequency-amount").value || 1;
+  }
+
+  async function saveActivity(event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const id = document.querySelector("#activity-id").value || `habit-${Date.now()}`;
+    const activity = {
+      id,
+      title: document.querySelector("#activity-title").value.trim(),
+      note: document.querySelector("#activity-note").value.trim(),
+      frequency: Math.max(1, Number(document.querySelector("#frequency-amount").value)),
+      unit: document.querySelector("#frequency-unit").value,
+      target: Math.max(1, Number(targetInput.value)),
+      start: document.querySelector("#activity-start").value,
+      reminderTimes: [...reminderTimes.querySelectorAll("input")]
+        .map((input) => input.value || state.settings.reminderTime)
+    };
+    const index = state.activities.findIndex((item) => item.id === id);
+    if (index >= 0) state.activities[index] = activity;
+    else state.activities.push(activity);
+    if (saveState()) {
+      closeDialog();
+      renderDashboard();
+      const message = index >= 0 ? "Actividad actualizada." : "Nueva actividad agregada.";
+      showStatus(message);
+      await scheduleAndReport(message);
+    }
+  }
+
+  function toggleCompletion(id) {
+    const activity = state.activities.find((item) => item.id === id);
+    if (!activity) return;
+    const key = dateKey();
+    state.completions[key] ||= {};
+    const current = Number(state.completions[key][id] || 0);
+    state.completions[key][id] = current >= activity.target ? 0 : current + 1;
+    if (saveState()) renderDashboard();
+  }
+
+  async function deleteActivity(id) {
+    const activity = state.activities.find((item) => item.id === id);
+    if (!activity) return;
+    const confirmed = await confirmAction({
+      title: "Eliminar actividad",
+      message: `“${activity.title}” se eliminará junto con su historial.`,
+      confirmLabel: "Eliminar",
+      danger: true
+    });
+    if (!confirmed) return;
+    state.activities = state.activities.filter((item) => item.id !== id);
+    Object.values(state.completions).forEach((day) => delete day[id]);
+    if (saveState()) {
+      renderDashboard();
+      showStatus("Actividad eliminada.");
+    }
+  }
+
+  document.querySelector("#add-activity").addEventListener("click", () => openDialog());
+  document.querySelector("#empty-add-activity").addEventListener("click", () => openDialog());
+  document.querySelector("#close-dialog").addEventListener("click", closeDialog);
+  document.querySelector("#cancel-dialog").addEventListener("click", closeDialog);
+  form.addEventListener("submit", saveActivity);
+  targetInput.addEventListener("input", updateReminderFields);
+  document.querySelector("#frequency-unit").addEventListener("change", updateFrequencyControls);
+  document.querySelector("#reminder-time").value = state.settings.reminderTime;
+  document.querySelector("#end-of-day-time").value = state.settings.endOfDayTime;
+  document.querySelector("#reminder-time-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    state.settings.reminderTime = document.querySelector("#reminder-time").value;
+    state.settings.endOfDayTime = document.querySelector("#end-of-day-time").value;
+    if (saveState()) {
+      showStatus("Recordatorios actualizados.");
+      await scheduleAndReport("El horario de tus recordatorios se actualizó.", true);
+    }
+  });
+  document.querySelector("#test-notification").addEventListener("click", sendTestNotification);
+  document.querySelector("#enable-exact-alarms").addEventListener("click", configureExactNotifications);
+  document.querySelector("#dashboard-back").addEventListener("click", () => {
+    selectedView = null;
+    detail.classList.add("d-none");
+    document.querySelectorAll("[data-dashboard-view]").forEach((card) => card.classList.remove("is-selected"));
+  });
+  document.querySelector(".dashboard-grid").addEventListener("click", (event) => {
+    const card = event.target.closest("[data-dashboard-view]");
+    if (card) renderDetail(card.dataset.dashboardView);
+  });
+  activityList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    if (button.dataset.action === "edit") openDialog(state.activities.find((item) => item.id === button.dataset.id));
+    if (button.dataset.action === "delete") deleteActivity(button.dataset.id);
+  });
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest('[data-action="complete"]');
+    if (button) toggleCompletion(button.dataset.id);
+  });
+  window.addEventListener("goalifySessionChange", () => renderDashboard());
+  window.addEventListener("habitsWidgetAction", consumeWidgetActions);
+  window.actualizarSesionHabitos = (authenticated, requestPermission = false) => {
+    window.dispatchEvent(new CustomEvent("goalifySessionChange", {
+      detail: { authenticated, requestPermission }
+    }));
+  };
+
+  renderDashboard();
+  consumeWidgetActions();
+  let notificationAttempts = 0;
+  const initializeNotifications = () => {
+    if (getLocalNotifications()) {
+      scheduleHabitNotifications();
+      return;
+    }
+    if (notificationAttempts < 20) {
+      notificationAttempts += 1;
+      window.setTimeout(initializeNotifications, 250);
+    }
+  };
+  window.addEventListener("capacitorReady", initializeNotifications, { once: true });
+  initializeNotifications();
+})();
+    </script>
+
+    <!-- ===================== SCRIPT 3: BARRA DE PESTAÑAS (NUEVO) ===================== -->
+    <script>
+(() => {
+  const bar = document.querySelector("#g-tabbar");
+  const tabs = { "/habitos":"habitos", "/ver-evaluaciones":"progreso", "/filtro-evaluaciones":"progreso",
+                 "/agregar-evaluacion":"nueva", "/mapa":"mapa" };
+  document.querySelector("#ruteo").addEventListener("ionRouteDidChange", (e) => {
+    const tab = tabs[e.detail.to];
+    const show = Boolean(tab && SesionGoalifyActiva());
+    bar.hidden = !show;
+    document.body.classList.toggle("has-tabbar", show);
+    if (tab) bar.selectedTab = tab;
+  });
+  bar.addEventListener("click", (e) => {
+    const btn = e.target.closest("ion-tab-button");
+    if (btn) ION_ROUTER.push(btn.dataset.route);
+  });
+})();
+    </script>
+
+</body>
 </html>

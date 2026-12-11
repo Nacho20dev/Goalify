@@ -5,6 +5,22 @@ const ION_ROUTER = document.querySelector("ion-router"); // El que manda en las 
 const NAV = document.querySelector("ion-nav");
 const URL_BASE = "https://goalify.develotion.com/";
 
+function SesionGoalifyActiva() {
+    return Boolean(localStorage.getItem("token") && localStorage.getItem("userId"));
+}
+
+function LimpiarSesionGoalify() {
+    ["token", "userId", "goalify.username"].forEach((key) =>
+        localStorage.removeItem(key)
+    );
+}
+
+function ActualizarSesionHabitos(authenticated, requestPermission = false) {
+    window.dispatchEvent(new CustomEvent("goalifySessionChange", {
+        detail: { authenticated, requestPermission }
+    }));
+}
+
 // Pantallas
 const HOME = document.querySelector("#pantalla-home");
 const REGISTRO = document.querySelector("#pantalla-registro");
@@ -13,6 +29,7 @@ const VER_EVALUACIONES = document.querySelector("#pantalla-listar-evaluaciones")
 const AGREGAR_EVALUACION = document.querySelector("#pantalla-alta-evaluacion");
 const FILTRO_EVALUACIONES = document.querySelector("#pantalla-filtro-evaluaciones");
 const MAPA = document.querySelector("#pantalla-mapa");
+const HABITOS = document.querySelector("#pantalla-habitos");
 
 let objetivosCargados = {};
 let mapaL = null;
@@ -40,7 +57,11 @@ function Navegar(evt) {
     OcultarPantallas();
     const ruta = evt.detail.to;
 
-    if (ruta === "/" || ruta === "") {
+    if (ruta === "/habitos" && !SesionGoalifyActiva()) {
+        invokeToast("Inicia sesión para acceder a tus hábitos.", "warning");
+        ION_ROUTER.push("/login");
+        return;
+    } else if (ruta === "/" || ruta === "") {
         HOME.style.display = "block";
     } else if (ruta === "/registro") {
         REGISTRO.style.display = "block";
@@ -57,6 +78,8 @@ function Navegar(evt) {
     } else if (ruta === "/filtro-evaluaciones") {
         FILTRO_EVALUACIONES.style.display = "block";
         FiltrarEvaluaciones(); 
+    } else if (ruta === "/habitos") {
+        HABITOS.style.display = "block";
     } else if (ruta === "/mapa") {
         MAPA.style.display = "block";
         ActualizarDashboard();
@@ -65,17 +88,18 @@ function Navegar(evt) {
 }
 
 function OcultarPantallas() {
-    const pantallas = [HOME, REGISTRO, LOGIN, VER_EVALUACIONES, AGREGAR_EVALUACION, FILTRO_EVALUACIONES, MAPA];
+    const pantallas = [HOME, REGISTRO, LOGIN, VER_EVALUACIONES, AGREGAR_EVALUACION, FILTRO_EVALUACIONES, MAPA, HABITOS];
     pantallas.forEach(p => { if(p) p.style.display = "none"; });
 }
 
 function ArmarMenu() {
-    const hayToken = localStorage.getItem("token");
+    const hayToken = SesionGoalifyActiva();
     const menuContenedor = document.querySelector("#menu-opciones");
     const btnSalir = document.querySelector("#btnLogOutMenu");
     
     if (hayToken) {
         menuContenedor.innerHTML = `
+            <ion-item href="/habitos" onclick="CerrarMenu()"> <ion-icon name="checkbox-outline" slot="start"></ion-icon> Hábitos</ion-item>
             <ion-item href="/ver-evaluaciones" onclick="CerrarMenu()"> <ion-icon name="list" slot="start"></ion-icon> Mi Progreso</ion-item>
             <ion-item href="/agregar-evaluacion" onclick="CerrarMenu()"> <ion-icon name="add-circle" slot="start"></ion-icon> Nueva Meta</ion-item>
             <ion-item href="/mapa" onclick="CerrarMenu()"> <ion-icon name="map" slot="start"></ion-icon> Comunidad</ion-item>
@@ -83,6 +107,7 @@ function ArmarMenu() {
         btnSalir.style.display = "block";
     } else {
         menuContenedor.innerHTML = `
+            <ion-item href="/habitos" onclick="CerrarMenu()"> <ion-icon name="checkbox-outline" slot="start"></ion-icon> Hábitos</ion-item>
             <ion-item href="/registro" onclick="CerrarMenu()">Registro</ion-item>
             <ion-item href="/login" onclick="CerrarMenu()">Login</ion-item>
         `;
@@ -114,9 +139,9 @@ async function LogOut(e) {
         {
             text: 'Sí, salir',
             role: 'destructive',
-            handler: () => {
-                // --- TU SOLUCIÓN NUCLEAR ---
-                localStorage.clear();
+            handler: async () => {
+                LimpiarSesionGoalify();
+                await window.actualizarSesionHabitos?.(false);
                 
                 if (typeof MENU !== 'undefined' && MENU) {
                     MENU.close();
@@ -172,9 +197,9 @@ async function ConfirmarLogOut() {
         {
             text: 'Sí, salir',
             role: 'destructive',
-            handler: () => {
-                // --- TU SOLUCIÓN NUCLEAR (TAL CUAL LA TENÍAS) ---
-                localStorage.clear();
+            handler: async () => {
+                LimpiarSesionGoalify();
+                await window.actualizarSesionHabitos?.(false);
 
                 if (typeof MENU !== 'undefined' && MENU) {
                     MENU.close();
@@ -207,6 +232,7 @@ async function TomarDatosLogin() {
         if (response.ok) {
             localStorage.setItem("token", data.token);
             localStorage.setItem("userId", data.id);
+            ActualizarSesionHabitos(true, true);
             ArmarMenu();
             ION_ROUTER.push("/ver-evaluaciones");
         } else {
@@ -307,7 +333,11 @@ function RenderizarCards(lista, contenedor) {
 
 async function ObtenerEvaluaciones() {
     const response = await fetch(`${URL_BASE}evaluaciones.php?idUsuario=${localStorage.getItem("userId")}`, {
-        headers: { "token": localStorage.getItem("token"), "iduser": localStorage.getItem("userId") }
+        headers: {
+            "Content-Type": "application/json",
+            "token": localStorage.getItem("token"),
+            "iduser": localStorage.getItem("userId")
+        }
     });
     const data = await response.json();
     return data.evaluaciones || [];
@@ -331,7 +361,11 @@ async function EjecutarEliminacion(id) {
     try {
         const response = await fetch(`${URL_BASE}evaluaciones.php?idEvaluacion=${id}`, {
             method: "DELETE",
-            headers: { "token": localStorage.getItem("token"), "iduser": localStorage.getItem("userId") }
+            headers: {
+                "Content-Type": "application/json",
+                "token": localStorage.getItem("token"),
+                "iduser": localStorage.getItem("userId")
+            }
         });
         if (response.ok) {
             invokeToast("Eliminado", "success");
@@ -350,7 +384,11 @@ async function ActualizarDashboard() {
 
     try {
         const response = await fetch(`${URL_BASE}evaluaciones.php?idUsuario=${userId}`, {
-            headers: { "token": token, "iduser": userId }
+            headers: {
+                "Content-Type": "application/json",
+                "token": token,
+                "iduser": userId
+            }
         });
         const data = await response.json();
         const lista = data.evaluaciones || [];
@@ -392,7 +430,10 @@ async function FiltrarEvaluaciones() {
 function CrearMapa() {
     if (mapaL) mapaL.remove();
     mapaL = L.map('map', { zoomControl: false }).setView([-34.89, -56.15], 2);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapaL);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 20
+    }).addTo(mapaL);
     CargarMarcadores();
 }
 
@@ -400,18 +441,42 @@ async function CargarMarcadores() {
     try {
         const [resP, resU] = await Promise.all([
             fetch(`${URL_BASE}paises.php`),
-            fetch(`${URL_BASE}usuariosPorPais.php`, { headers: { "iduser": localStorage.getItem("userId"), "token": localStorage.getItem("token") }})
+            fetch(`${URL_BASE}usuariosPorPais.php`, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "iduser": localStorage.getItem("userId"),
+                    "token": localStorage.getItem("token")
+                }
+            })
         ]);
         const paisesInfo = (await resP.json()).paises;
         const usuariosPais = (await resU.json()).paises;
 
         usuariosPais.forEach(up => {
-            const p = paisesInfo.find(info => info.id === up.id);
-            if (p) {
-                const marker = L.marker([p.latitude, p.longitude]).addTo(mapaL);
+            const p = paisesInfo.find(
+                info => String(info.id) === String(up.id)
+            );
+            const coordinates = p
+                ? [Number(p.latitude), Number(p.longitude)]
+                : null;
+            if (
+                coordinates &&
+                coordinates.every(Number.isFinite)
+            ) {
+                const cantidad = Number(up.cantidadDeUsuarios) || 0;
+                const marker = L.marker(coordinates, {
+                    icon: L.divIcon({
+                        className: "user-count-marker",
+                        html: `<span>${cantidad}</span>`,
+                        iconSize: [38, 38],
+                        iconAnchor: [19, 19],
+                        popupAnchor: [0, -20]
+                    })
+                }).addTo(mapaL);
                 marker.on('click', () => {
-                    document.querySelector("#sheet-country-name").textContent = p.name;
-                    document.querySelector("#sheet-user-count").textContent = `${up.cantidadDeUsuarios} Usuarios`;
+                    document.querySelector("#sheet-country-name").textContent =
+                        p?.name || up.nombre || "País";
+                    document.querySelector("#sheet-user-count").textContent = `${cantidad} Usuarios`;
                     document.querySelector("#country-details-sheet").classList.add("active");
                 });
             }
@@ -431,7 +496,13 @@ async function PoblarSelectPaises() {
 }
 
 async function PoblarSelectObjetivos() {
-    const res = await fetch(`${URL_BASE}objetivos.php`, { headers: { "token": localStorage.getItem("token"), "iduser": localStorage.getItem("userId") }});
+    const res = await fetch(`${URL_BASE}objetivos.php`, {
+        headers: {
+            "Content-Type": "application/json",
+            "token": localStorage.getItem("token"),
+            "iduser": localStorage.getItem("userId")
+        }
+    });
     const data = await res.json();
     const select = document.querySelector("#slcObjetivos");
     if (!select) return;
